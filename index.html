@@ -86,8 +86,8 @@ button,input,select{font:inherit;color:inherit}button{cursor:pointer;touch-actio
 #slist a,.fly a{min-height:44px;display:flex;align-items:center;padding:0 16px;background:var(--tint);border-radius:10px;color:var(--link);font-weight:700;text-decoration:none;font-size:14px;flex:none}
 .fly{grid-column:1/-1;display:flex;gap:8px;overflow-x:auto;margin:0 -18px;padding:0 18px 4px;scrollbar-width:none}
 </style>
-<main id="v-shops" hidden><div class="top band"><h1>お店とチラシ</h1><p class="sub" style="color:var(--ink)">富沢駅からおよそ15km以内と利府のスーパー、163店です。</p></div><div class="band" style="padding-top:0"><div id="slist"></div>
-<p class="sub" style="margin-top:22px">特売の情報は「くふう トクバイ」の各店ページとチラシで調べたものです（ムサシはLINEチラシ、イオン富沢はチラシプラスへのリンク）。価格は税込です。同じチェーンでも店によって扱いや値段が違うことがあり、店頭の表示が優先です。ブラジル産・中国産・タイ産とわかった品は載せていません。画像はイメージです（Microsoft Fluent Emoji、MITライセンス）。</p></div></main>
+<main id="v-shops" hidden><div class="top band"><h1>お店とチラシ</h1><p class="sub" style="color:var(--ink)">富沢駅からおよそ15km以内と利府のスーパー、194店です。</p></div><div class="band" style="padding-top:0"><div id="slist"></div>
+<p class="sub" style="margin-top:22px">特売の情報は、各店の公式ページ、「くふう トクバイ」、「LINEチラシ」で調べたものです。ネットにチラシを出していない店は、地図を開きます。価格は税込です。同じチェーンでも店によって扱いや値段が違うことがあり、店頭の表示が優先です。ブラジル産・中国産・タイ産とわかった品は載せていません。画像はイメージです（Microsoft Fluent Emoji、MITライセンス）。</p></div></main>
 
 <style>
 dialog{border:0;padding:0;color:var(--ink);background:var(--card);width:100%;max-width:560px;margin:auto auto 0;border-radius:24px 24px 0 0;max-height:88dvh;overflow-y:auto}dialog::backdrop{background:#0b1a1299}
@@ -114,15 +114,16 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const S=[
 ["yb", "ヨークベニマル 富沢西店", "富沢・長町・太白区", "ヨークベニマル/126928", "ヨークベニマル"],
 ["cp", "みやぎ生協 富沢店", "富沢・長町・太白区", "みやぎ生協/3000", "みやぎ生協"],
-["it", "イオン 仙台富沢店", "富沢・長町・太白区", "https://chirashiplus.jp/stores/?todofuken=宮城県&city=仙台市太白区&category=1", "イオン"],
+["it", "イオン 仙台富沢店", "富沢・長町・太白区", "https://aeontohoku.co.jp/stores/sendaitomizawa", "イオン"],
 ["gt", "業務スーパー 富沢店", "富沢・長町・太白区", "業務スーパー/263443", "業務スーパー"],
 ["bh", "ビッグハウス 大野田店", "富沢・長町・太白区", "ビッグハウス/115611", "ビッグハウス"],
 ["14932", "みやぎ生協 長町店", "富沢・長町・太白区", "みやぎ生協/14932", "みやぎ生協"],
-["6466", "西友 ザ・モール仙台長町", "富沢・長町・太白区", "ザ・モール/6466", "西友"],
+["6466", "西友 ザ・モール仙台長町", "富沢・長町・太白区", "https://www.seiyu.co.jp/flyer/chirashi/#areaTohoku", "西友"],
 ["uj", "ウジエスーパー 長町店", "富沢・長町・太白区", "ウジエスーパー/8697", "ウジエスーパー"],
 ["9689", "ヨークベニマル あすと長町店", "富沢・長町・太白区", "ヨークベニマル/9689", "ヨークベニマル"],
 ["9975", "ヨークベニマル 太子堂店", "富沢・長町・太白区", "ヨークベニマル/9975", "ヨークベニマル"],
 ["15346", "みやぎ生協 太子堂店", "富沢・長町・太白区", "みやぎ生協/15346", "みやぎ生協"],
+["tk", "鮮ど太助市 西多賀店", "富沢・長町・太白区", "http://tsukasaya.com/", "つかさ屋"],
 ["3001", "みやぎ生協 西多賀店", "富沢・長町・太白区", "みやぎ生協/3001", "みやぎ生協"],
 ["8699", "ウジエスーパー 西多賀店", "富沢・長町・太白区", "ウジエスーパー/8699", "ウジエスーパー"],
 ["ak", "イオンスーパーセンター 鈎取店", "富沢・長町・太白区", "イオンスーパーセンター/16381", "イオンスーパーセンター"],
@@ -134,23 +135,28 @@ const S=[
 ["9656", "ヨークベニマル 柳生店", "富沢・長町・太白区", "ヨークベニマル/9656", "ヨークベニマル"],
 ["2999", "みやぎ生協 柳生店", "富沢・長町・太白区", "みやぎ生協/2999", "みやぎ生協"],
 ["366263", "サトー商会 柳生店", "富沢・長町・太白区", "サトー商会/366263", "サトー商会"],
-["6467", "西友 南仙台店", "富沢・長町・太白区", "西友/6467", "西友"],
+["6467", "西友 南仙台店", "富沢・長町・太白区", "https://www.seiyu.co.jp/flyer/chirashi/#areaTohoku", "西友"],
 ["yz", "ヤマザワ 中田店", "富沢・長町・太白区", "ヤマザワ/911", "ヤマザワ"],
 ["8698", "ウジエスーパー 袋原店", "富沢・長町・太白区", "ウジエスーパー/8698", "ウジエスーパー"],
 ["13544", "サン・マルシェ 東中田店", "富沢・長町・太白区", "サン・マルシェ/13544", "サン・マルシェ"],
-["6468", "西友 太白店", "富沢・長町・太白区", "西友/6468", "西友"],
+["6468", "西友 太白店", "富沢・長町・太白区", "https://www.seiyu.co.jp/flyer/chirashi/#areaTohoku", "西友"],
 ["123794", "ヨークベニマル 茂庭店", "富沢・長町・太白区", "ヨークベニマル/123794", "ヨークベニマル"],
 ["916", "ヤマザワ 茂庭店", "富沢・長町・太白区", "ヤマザワ/916", "ヤマザワ"],
 ["266147", "主婦の店 さいち（秋保）", "富沢・長町・太白区", "主婦の店/266147", "主婦の店"],
+["gk", "元気くん市場 仙台南店", "富沢・長町・太白区", "https://www.google.com/maps/search/?api=1&query=元気くん市場 仙台南店", "直売所・市場"],
+["mg", "まるげんベジフル青果", "富沢・長町・太白区", "https://www.google.com/maps/search/?api=1&query=まるげんベジフル青果 仙台市", "直売所・市場"],
+["dk113", "ドン・キホーテ 仙台南店", "富沢・長町・太白区", "https://www.donki.com/store/shop_detail.php?shop_id=113", "ドン・キホーテ"],
 ["373565", "ウジエスーパー ワコー河原町店", "若林区", "ウジエスーパー/373565", "ウジエスーパー"],
 ["261596", "イオンエクスプレス 仙台古城店", "若林区", "イオンエクスプレス/261596", "イオンエクスプレス"],
 ["11120", "ヨークベニマル 若林店", "若林区", "ヨークベニマル/11120", "ヨークベニマル"],
 ["9668", "ヨークベニマル 遠見塚店", "若林区", "ヨークベニマル/9668", "ヨークベニマル"],
 ["2997", "みやぎ生協 南小泉店", "若林区", "みやぎ生協/2997", "みやぎ生協"],
 ["366260", "サトー商会 南小泉店", "若林区", "サトー商会/366260", "サトー商会"],
+["tkw", "つかさ屋 大和町店", "若林区", "http://tsukasaya.com/", "つかさ屋"],
+["mori", "杜の市場", "若林区", "https://www.google.com/maps/search/?api=1&query=杜の市場 仙台市若林区卸町", "直売所・市場"],
 ["mu", "生鮮館むらぬし 大和町店", "若林区", "生鮮館むらぬし/14799", "生鮮館むらぬし"],
 ["9654", "ヨークベニマル ヨークマルシェ大和町店", "若林区", "ヨークベニマル/9654", "ヨークベニマル"],
-["6469", "西友 大和町店", "若林区", "西友/6469", "西友"],
+["6469", "西友 大和町店", "若林区", "https://www.seiyu.co.jp/flyer/chirashi/#areaTohoku", "西友"],
 ["261593", "イオンエクスプレス 仙台五橋駅前店", "若林区", "イオンエクスプレス/261593", "イオンエクスプレス"],
 ["2994", "みやぎ生協 新寺店", "若林区", "みやぎ生協/2994", "みやぎ生協"],
 ["170807", "イオンスタイル 仙台卸町", "若林区", "イオンスタイル/170807", "イオンスタイル"],
@@ -158,6 +164,14 @@ const S=[
 ["42312", "みやぎ生協 荒井店", "若林区", "みやぎ生協/42312", "みやぎ生協"],
 ["913", "ヤマザワ 荒井店", "若林区", "ヤマザワ/913", "ヤマザワ"],
 ["2996", "みやぎ生協 仙台ハーベストビレッジ店", "若林区", "みやぎ生協/2996", "みやぎ生協"],
+["sb6", "SUPERビッグ 六丁の目店", "若林区", "https://www.google.com/maps/search/?api=1&query=スーパービッグ 六丁の目店", "SUPERビッグ"],
+["sma", "サン・マルシェ 荒井店", "若林区", "https://www.google.com/maps/search/?api=1&query=サン・マルシェ 荒井店", "サン・マルシェ"],
+["toa", "TOAmart 仙台店", "若林区", "https://www.google.com/maps/search/?api=1&query=TOAmart 仙台店", "TOAmart"],
+["dk167", "ドン・キホーテ 六丁の目店", "若林区", "https://www.donki.com/store/shop_detail.php?shop_id=167", "ドン・キホーテ"],
+["cosp", "フードデポ コスパ 杜せきのした店", "名取・閖上", "https://chirashi.line.me/branches/6a509fa9d6adbe17cc7a1c15", "フードデポ コスパ"],
+["dp", "デイリーポート新鮮館 中田店", "名取・閖上", "https://dailyport.jp/shop/nakata/", "デイリーポート新鮮館"],
+["fg", "フーズガーデン ゆりあげ食彩館", "名取・閖上", "https://chirashi.line.me/branches/6461d897b17fc5034a61bd8c", "食品館イトー"],
+["itn", "食品館イトー 名取店（ムサシ敷地内）", "名取・閖上", "https://chirashi.line.me/branches/6461d897b17fc5034a61bd85", "食品館イトー"],
 ["9666", "ヨークベニマル 名取西店", "名取・閖上", "ヨークベニマル/9666", "ヨークベニマル"],
 ["bn", "週末びっくり市 名取店", "名取・閖上", "週末びっくり市/266582", "週末びっくり市"],
 ["an", "イオンスタイル 名取", "名取・閖上", "イオンスタイル/12594", "イオンスタイル"],
@@ -171,9 +185,11 @@ const S=[
 ["um", "ウジエスーパー 美田園店", "名取・閖上", "ウジエスーパー/292109", "ウジエスーパー"],
 ["9845", "フレスコキクチ 美田園店", "名取・閖上", "フレスコキクチ/9845", "フレスコキクチ"],
 ["192752", "ヨークベニマル 名取愛島店", "名取・閖上", "ヨークベニマル/192752", "ヨークベニマル"],
-["ms", "ムサシ 名取店", "名取・閖上", "https://chirashi.line.me/branches/67fdef21415f1b62d8ef2b4e", "ムサシ"],
-["42849", "スーパーセンタートライアル 名取店", "名取・閖上", "スーパーセンタートライアル/42849", "スーパーセンタートライアル"],
-["6474", "西友 五橋店", "青葉区", "西友/6474", "西友"],
+["ms", "ムサシ 名取店（ホームセンター）", "名取・閖上", "https://chirashi.line.me/branches/67fdef21415f1b62d8ef2b4e", "ムサシ"],
+["42849", "トライアル 名取店", "名取・閖上", "https://chirashi.line.me/branches/5dd35c0308bb2818883ff746", "トライアル"],
+["asa", "ゆりあげ港朝市", "名取・閖上", "https://www.google.com/maps/search/?api=1&query=ゆりあげ港朝市", "直売所・市場"],
+["6474", "西友 五橋店", "青葉区", "https://www.seiyu.co.jp/flyer/chirashi/#areaTohoku", "西友"],
+["tkk", "つかさ屋 栗生店", "青葉区", "http://tsukasaya.com/", "つかさ屋"],
 ["261595", "イオンエクスプレス 仙台北目町店", "青葉区", "イオンエクスプレス/261595", "イオンエクスプレス"],
 ["366266", "サトー商会 仙台朝市店", "青葉区", "サトー商会/366266", "サトー商会"],
 ["263339", "業務スーパー 仙台一番町店", "青葉区", "業務スーパー/263339", "業務スーパー"],
@@ -181,22 +197,22 @@ const S=[
 ["261600", "イオンエクスプレス 仙台花京院店", "青葉区", "イオンエクスプレス/261600", "イオンエクスプレス"],
 ["120792", "みやぎ生協 錦町店", "青葉区", "みやぎ生協/120792", "みやぎ生協"],
 ["3010", "みやぎ生協 木町店", "青葉区", "みやぎ生協/3010", "みやぎ生協"],
-["6479", "西友 木町店", "青葉区", "西友/6479", "西友"],
+["6479", "西友 木町店", "青葉区", "https://www.seiyu.co.jp/flyer/chirashi/#areaTohoku", "西友"],
 ["366264", "サトー商会 木町通店", "青葉区", "サトー商会/366264", "サトー商会"],
 ["3012", "みやぎ生協 柏木店", "青葉区", "みやぎ生協/3012", "みやぎ生協"],
 ["304559", "イオンスタイル 仙台上杉", "青葉区", "イオンスタイル/304559", "イオンスタイル"],
 ["264879", "ヨークベニマル 仙台上杉店", "青葉区", "ヨークベニマル/264879", "ヨークベニマル"],
 ["261591", "イオンエクスプレス 仙台上杉店", "青葉区", "イオンエクスプレス/261591", "イオンエクスプレス"],
 ["261592", "イオンエクスプレス 仙台上杉3丁目店", "青葉区", "イオンエクスプレス/261592", "イオンエクスプレス"],
-["6475", "西友 上杉店", "青葉区", "西友/6475", "西友"],
-["6478", "西友 小田原店", "青葉区", "西友/6478", "西友"],
+["6475", "西友 上杉店", "青葉区", "https://www.seiyu.co.jp/flyer/chirashi/#areaTohoku", "西友"],
+["6478", "西友 小田原店", "青葉区", "https://www.seiyu.co.jp/flyer/chirashi/#areaTohoku", "西友"],
 ["3008", "みやぎ生協 八幡町店", "青葉区", "みやぎ生協/3008", "みやぎ生協"],
-["6477", "西友 八幡町店", "青葉区", "西友/6477", "西友"],
+["6477", "西友 八幡町店", "青葉区", "https://www.seiyu.co.jp/flyer/chirashi/#areaTohoku", "西友"],
 ["261594", "イオンエクスプレス 仙台八幡店", "青葉区", "イオンエクスプレス/261594", "イオンエクスプレス"],
 ["230826", "ヨークベニマル 仙台東照宮店", "青葉区", "ヨークベニマル/230826", "ヨークベニマル"],
-["6480", "西友 北仙台店", "青葉区", "西友/6480", "西友"],
+["6480", "西友 北仙台店", "青葉区", "https://www.seiyu.co.jp/flyer/chirashi/#areaTohoku", "西友"],
 ["3011", "みやぎ生協 台原店", "青葉区", "みやぎ生協/3011", "みやぎ生協"],
-["6476", "西友 台原店", "青葉区", "西友/6476", "西友"],
+["6476", "西友 台原店", "青葉区", "https://www.seiyu.co.jp/flyer/chirashi/#areaTohoku", "西友"],
 ["372780", "ザ・ビッグエクスプレス 仙台旭ヶ丘店", "青葉区", "ザ・ビッグエクスプレス/372780", "ザ・ビッグエクスプレス"],
 ["226961", "ヨークベニマル 仙台小松島店", "青葉区", "ヨークベニマル/226961", "ヨークベニマル"],
 ["9672", "ヨークベニマル 荒巻店", "青葉区", "ヨークベニマル/9672", "ヨークベニマル"],
@@ -211,10 +227,20 @@ const S=[
 ["263381", "業務スーパー 南吉成店", "青葉区", "業務スーパー/263381", "業務スーパー"],
 ["3009", "みやぎ生協 愛子店", "青葉区", "みやぎ生協/3009", "みやぎ生協"],
 ["9671", "ヨークベニマル 仙台愛子店", "青葉区", "ヨークベニマル/9671", "ヨークベニマル"],
-["291672", "ロピア 仙台ヨドバシ店", "宮城野区", "ロピア/291672", "ロピア"],
+["tr2", "トライアル 錦ケ丘店", "青葉区", "https://www.trial-net.co.jp/shops/719/", "トライアル"],
+["kg", "みやぎ生協 貝ヶ森店", "青葉区", "https://www.chirashi.marketing/miyagi/shop/flyerlist_7.html", "みやぎ生協"],
+["ai1", "イオン 仙台一番町店", "青葉区", "https://www.google.com/maps/search/?api=1&query=イオン仙台一番町店", "イオン"],
+["ai2", "イオン 仙台晩翠通店", "青葉区", "https://aeontohoku.co.jp/stores/sendaibansuidori", "イオン"],
+["ai3", "イオン 仙台宮町店", "青葉区", "https://www.google.com/maps/search/?api=1&query=イオン仙台宮町店", "イオン"],
+["dk125", "MEGAドン・キホーテ 仙台台原店", "青葉区", "https://www.donki.com/store/shop_detail.php?shop_id=125", "ドン・キホーテ"],
+["dk503", "ドン・キホーテ 仙台駅西口本店", "青葉区", "https://www.donki.com/store/shop_detail.php?shop_id=503", "ドン・キホーテ"],
+["dk160", "ドン・キホーテ 晩翠通り店", "青葉区", "https://www.donki.com/store/shop_detail.php?shop_id=160", "ドン・キホーテ"],
+["291672", "ロピア 仙台ヨドバシ店", "宮城野区", "https://magazine.lopia.co.jp/stores/9ppsikOBcqWxIpKG6hiz", "ロピア"],
+["tkh", "つかさ屋 東仙台店", "宮城野区", "http://tsukasaya.com/", "つかさ屋"],
+["tsu", "鶴ヶ谷生鮮いちば", "宮城野区", "https://www.google.com/maps/search/?api=1&query=鶴ヶ谷生鮮いちば", "直売所・市場"],
 ["3004", "みやぎ生協 榴岡店", "宮城野区", "みやぎ生協/3004", "みやぎ生協"],
 ["11382", "ザ・ビッグエクスプレス 仙台駅東店", "宮城野区", "ザ・ビッグエクスプレス/11382", "ザ・ビッグエクスプレス"],
-["6471", "西友 宮城野原店", "宮城野区", "西友/6471", "西友"],
+["6471", "西友 宮城野原店", "宮城野区", "https://www.seiyu.co.jp/flyer/chirashi/#areaTohoku", "西友"],
 ["22091", "ウジエスーパー 小田原店", "宮城野区", "ウジエスーパー/22091", "ウジエスーパー"],
 ["367994", "ザ・ビッグエクスプレス 仙台原町店", "宮城野区", "ザ・ビッグエクスプレス/367994", "ザ・ビッグエクスプレス"],
 ["21946", "ピボット 仙台原ノ町店", "宮城野区", "ピボット/21946", "ピボット"],
@@ -224,21 +250,23 @@ const S=[
 ["261598", "イオンエクスプレス 仙台新田店", "宮城野区", "イオンエクスプレス/261598", "イオンエクスプレス"],
 ["9664", "ヨークベニマル フォレオ東仙台店", "宮城野区", "ヨークベニマル/9664", "ヨークベニマル"],
 ["170778", "ザ・ビッグエクスプレス 燕沢店", "宮城野区", "ザ・ビッグエクスプレス/170778", "ザ・ビッグエクスプレス"],
-["6472", "西友 燕沢店", "宮城野区", "西友/6472", "西友"],
+["6472", "西友 燕沢店", "宮城野区", "https://www.seiyu.co.jp/flyer/chirashi/#areaTohoku", "西友"],
 ["278606", "みやぎ生協 鶴ヶ谷店", "宮城野区", "みやぎ生協/278606", "みやぎ生協"],
-["6473", "西友 鶴ヶ谷店", "宮城野区", "西友/6473", "西友"],
+["6473", "西友 鶴ヶ谷店", "宮城野区", "https://www.seiyu.co.jp/flyer/chirashi/#areaTohoku", "西友"],
 ["9665", "ヨークベニマル 新田東店", "宮城野区", "ヨークベニマル/9665", "ヨークベニマル"],
 ["915", "ヤマザワ 田子店", "宮城野区", "ヤマザワ/915", "ヤマザワ"],
 ["26588", "ヨークベニマル 仙台田子西店", "宮城野区", "ヨークベニマル/26588", "ヨークベニマル"],
 ["9663", "ヨークベニマル 福田町店", "宮城野区", "ヨークベニマル/9663", "ヨークベニマル"],
 ["3002", "みやぎ生協 岩切店", "宮城野区", "みやぎ生協/3002", "みやぎ生協"],
 ["24958", "ザ・ビッグエクスプレス 陸前高砂駅前店", "宮城野区", "ザ・ビッグエクスプレス/24958", "ザ・ビッグエクスプレス"],
-["6470", "西友 高砂駅前店", "宮城野区", "西友/6470", "西友"],
+["6470", "西友 高砂駅前店", "宮城野区", "https://www.seiyu.co.jp/flyer/chirashi/#areaTohoku", "西友"],
 ["3005", "みやぎ生協 高砂駅前店", "宮城野区", "みやぎ生協/3005", "みやぎ生協"],
 ["71458", "JA直売所 たなばたけ 高砂店", "宮城野区", "JA直売所 たなばたけ/71458", "JA直売所 たなばたけ"],
 ["914", "ヤマザワ 中野栄店", "宮城野区", "ヤマザワ/914", "ヤマザワ"],
 ["366262", "サトー商会 中野栄店", "宮城野区", "サトー商会/366262", "サトー商会"],
+["fmt", "フレッシュマートタイヨー 東仙台店", "宮城野区", "https://www.google.com/maps/search/?api=1&query=フレッシュマートタイヨー 東仙台店", "フレッシュマートタイヨー"],
 ["3018", "みやぎ生協 黒松店", "泉区", "みやぎ生協/3018", "みやぎ生協"],
+["tkt", "つかさ屋 高森店", "泉区", "http://tsukasaya.com/", "つかさ屋"],
 ["3016", "みやぎ生協 南光台店", "泉区", "みやぎ生協/3016", "みやぎ生協"],
 ["366289", "ザ・ビッグ 仙台南光台店", "泉区", "ザ・ビッグ/366289", "ザ・ビッグ"],
 ["13394", "ヨークベニマル 南光台店", "泉区", "ヨークベニマル/13394", "ヨークベニマル"],
@@ -256,16 +284,18 @@ const S=[
 ["9683", "ヨークベニマル 市名坂店", "泉区", "ヨークベニマル/9683", "ヨークベニマル"],
 ["2976", "みやぎ生協 市名坂店", "泉区", "みやぎ生協/2976", "みやぎ生協"],
 ["366265", "サトー商会 市名坂東店", "泉区", "サトー商会/366265", "サトー商会"],
-["80547", "イトーチェーン 泉松森店", "泉区", "イトーチェーン/80547", "イトーチェーン"],
+["80547", "食品館イトー 泉松森店", "泉区", "イトーチェーン/80547", "食品館イトー"],
 ["9684", "ヨークベニマル 泉野村店", "泉区", "ヨークベニマル/9684", "ヨークベニマル"],
 ["9685", "ヨークベニマル 泉将監店", "泉区", "ヨークベニマル/9685", "ヨークベニマル"],
 ["925", "ヤマザワ 松陵店", "泉区", "ヤマザワ/925", "ヤマザワ"],
 ["3017", "みやぎ生協 高森店", "泉区", "みやぎ生協/3017", "みやぎ生協"],
 ["260624", "フードマーケット フジサキ", "泉区", "フードマーケット フジサキ/260624", "フードマーケット フジサキ"],
 ["11393", "ザ・ビッグ 泉大沢店", "泉区", "ザ・ビッグ/11393", "ザ・ビッグ"],
-["76595", "イトーチェーン 仙台泉店", "泉区", "イトーチェーン/76595", "イトーチェーン"],
+["76595", "食品館イトー 仙台泉店", "泉区", "イトーチェーン/76595", "食品館イトー"],
 ["9686", "ヨークベニマル 泉古内店", "泉区", "ヨークベニマル/9686", "ヨークベニマル"],
+["zs", "ザ・ビッグエクスプレス 将監店", "泉区", "https://www.google.com/maps/search/?api=1&query=ザ・ビッグエクスプレス将監店", "ザ・ビッグ"],
 ["11386", "ザ・ビッグ 多賀城鶴ヶ谷店", "多賀城・利府", "ザ・ビッグ/11386", "ザ・ビッグ"],
+["dpr", "デイリーポート新鮮館 利府店", "多賀城・利府", "https://dailyport.jp/shop/rifu/", "デイリーポート新鮮館"],
 ["921", "ヤマザワ 多賀城店", "多賀城・利府", "ヤマザワ/921", "ヤマザワ"],
 ["9670", "ヨークベニマル 多賀城店", "多賀城・利府", "ヨークベニマル/9670", "ヨークベニマル"],
 ["2984", "みやぎ生協 高砂店", "多賀城・利府", "みやぎ生協/2984", "みやぎ生協"],
@@ -274,13 +304,14 @@ const S=[
 ["71457", "JA直売所 たなばたけ 多賀城店", "多賀城・利府", "JA直売所 たなばたけ/71457", "JA直売所 たなばたけ"],
 ["ar", "イオンスタイル 新利府", "多賀城・利府", "イオンスタイル/12597", "イオンスタイル"],
 ["56923", "ウジエスーパー 利府店", "多賀城・利府", "ウジエスーパー/56923", "ウジエスーパー"],
-["br", "週末びっくり市 利府店", "多賀城・利府", "週末びっくり市/172446", "週末びっくり市"]
+["br", "週末びっくり市 利府店", "多賀城・利府", "週末びっくり市/172446", "週末びっくり市"],
+["mir", "ミラックマツヤ", "多賀城・利府", "https://www.google.com/maps/search/?api=1&query=ミラックマツヤ 多賀城市", "ミラックマツヤ"]
 ].map(s=>[s[0],s[1],s[2],/^http/.test(s[3])?s[3]:T+s[3],s[4].startsWith('イオン')?'イオン':s[4].startsWith('ザ・ビッグ')?'ザ・ビッグ':s[4]]);
 
 const ord=Object.fromEntries(S.map((s,i)=>[s[0],i])),sh=s=>S[ord[s]],nm=s=>sh(s)?.[1]||'その他';
 const A={'肉':'beef','魚':'fish','野菜・果物':'broccoli','惣菜':'bento','米・食品':'rice','飲料・乳製品':'milk','日用品':'paper'},AK=Object.keys(A),C=['すべて',...AK];
 // 品名に合う画像。上から順に当てはめ、なければ売り場の画像
-const Q=[[/丼|寿司|刺身|サーモン|まぐろ/,'sushi'],[/重$|弁当/,'bento'],[/納豆/,'beans'],[/とうふ|豆腐/,'pot'],[/こんにゃく|おでん/,'oden'],[/わかめ/,'leaf'],[/餃子/,'gyoza'],[/焼き鳥|串/,'oden'],[/コロッケ|特から|ナゲット|骨なしフライド/,'fry'],[/ピザ|ピッツァ/,'pizza'],[/カレー/,'curry'],[/ハンバーグ/,'pan'],[/サラダ/,'salad'],[/パスタ|スパゲ|オーマイ/,'pasta'],[/うどん|麺|ヌードル|焼きそば|ワンタン|ちゃんぽん|ラーメン/,'noodle'],[/ウインナー|ソーセージ/,'sausage'],[/えび|海老/,'shrimp'],[/鮭|さけ(?!る)|さば|ぶり切|ハラス|かつおたたき|ぶり/,'fish'],[/鶏|若どり|チキン/,'chicken'],[/豚|ミンチ|挽肉/,'pork'],[/牛(?!乳)/,'beef'],[/たまご|卵/,'egg'],[/チーズ/,'cheese'],[/牛乳|ヨーグルト|ナチュレ|生クリーム|便り|生乳/,'milk'],[/油|ヘルシーオフ/,'oil'],[/糖|塩$/,'salt'],[/餅|ごはん|ひとめぼれ|新米|つや姫|いなり/,'rice'],[/ブレッド|食パン|ロール/,'bread'],[/バーガー/,'burger'],[/ケーキミックス/,'pancake'],[/パイシート|バター/,'butter'],[/コアラ|クッキー|チョコ/,'cookie'],[/だし|かつお節|煮干|つゆ|スープ/,'pot'],[/梅干|生姜/,'ginger'],[/たけ|えのき|きのこ|しめじ/,'mushroom'],[/玉ねぎ/,'onion'],[/トマト/,'tomato'],[/オレンジ・|ジュース|野菜 箱|野菜ジュ/,'juice'],[/みかん/,'orange'],[/りんご/,'apple'],[/じゃがいも|ばれいしょ/,'potato'],[/にんじん/,'carrot'],[/ピーマン/,'pepper'],[/きゅうり/,'cucumber'],[/なす/,'eggplant'],[/コーン|とうもろこし/,'corn'],[/にんにく/,'garlic'],[/アボカド/,'avocado'],[/いちご|フルーツ/,'berry'],[/大根|ねぎ|レタス|キャベツ|小松菜|白菜|ほうれん/,'leaf'],[/天然水|ミネラルウォーター/,'water'],[/茶|綾鷹/,'tea'],[/缶/,'can'],[/コーラ|ソーダ|カルピス|オロナミン|Y1000|甘酒|グルト/,'soda'],[/肉まん/,'gyoza']];
+const Q=[[/売り切り市/,'basket'],[/丼|寿司|刺身|サーモン|まぐろ/,'sushi'],[/重$|弁当/,'bento'],[/納豆/,'beans'],[/とうふ|豆腐/,'pot'],[/こんにゃく|おでん/,'oden'],[/わかめ/,'leaf'],[/餃子/,'gyoza'],[/焼き鳥|串/,'oden'],[/コロッケ|特から|ナゲット|骨なしフライド/,'fry'],[/ピザ|ピッツァ/,'pizza'],[/カレー/,'curry'],[/ハンバーグ/,'pan'],[/サラダ/,'salad'],[/パスタ|スパゲ|オーマイ/,'pasta'],[/うどん|麺|ヌードル|焼きそば|ワンタン|ちゃんぽん|ラーメン/,'noodle'],[/ウインナー|ソーセージ/,'sausage'],[/えび|海老/,'shrimp'],[/鮭|さけ(?!る)|さば|ぶり切|ハラス|かつおたたき|ぶり/,'fish'],[/鶏|若どり|チキン/,'chicken'],[/豚|ミンチ|挽肉/,'pork'],[/牛(?!乳)/,'beef'],[/たまご|卵/,'egg'],[/チーズ/,'cheese'],[/牛乳|ヨーグルト|ナチュレ|生クリーム|便り|生乳/,'milk'],[/油|ヘルシーオフ/,'oil'],[/糖|塩$/,'salt'],[/餅|ごはん|ひとめぼれ|新米|つや姫|いなり/,'rice'],[/ブレッド|食パン|ロール/,'bread'],[/バーガー/,'burger'],[/ケーキミックス/,'pancake'],[/パイシート|バター/,'butter'],[/コアラ|クッキー|チョコ/,'cookie'],[/だし|かつお節|煮干|つゆ|スープ/,'pot'],[/梅干|生姜/,'ginger'],[/たけ|えのき|きのこ|しめじ/,'mushroom'],[/玉ねぎ/,'onion'],[/トマト/,'tomato'],[/オレンジ・|ジュース|野菜 箱|野菜ジュ/,'juice'],[/みかん/,'orange'],[/りんご/,'apple'],[/じゃがいも|ばれいしょ/,'potato'],[/にんじん/,'carrot'],[/ピーマン/,'pepper'],[/きゅうり/,'cucumber'],[/なす/,'eggplant'],[/コーン|とうもろこし/,'corn'],[/にんにく/,'garlic'],[/アボカド/,'avocado'],[/いちご|フルーツ/,'berry'],[/大根|ねぎ|レタス|キャベツ|小松菜|白菜|ほうれん/,'leaf'],[/天然水|ミネラルウォーター/,'water'],[/茶|綾鷹/,'tea'],[/缶/,'can'],[/コーラ|ソーダ|カルピス|オロナミン|Y1000|甘酒|グルト/,'soda'],[/肉まん/,'gyoza']];
 const ic=x=>Q.find(q=>q[0].test(x.n))?.[1]||A[x.c]||'basket';
 const pic=(i,c)=>`<span class="art c${Math.max(0,AK.indexOf(c))}"><img src="img/${i}.webp" alt="" loading="lazy" width="256" height="256"></span>`,art=x=>pic(ic(x),x.c);
 const I=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
@@ -297,7 +328,7 @@ const fix=x=>({...x,s:[].concat(x.s)}),deals=()=>(feed?.deals||[]).filter(x=>liv
 const key=x=>x.s[0]+'|'+x.n+(x.from?'|'+x.from:''),has=x=>memo.find(m=>m.k===key(x));
 const lim=x=>soon(x)?`${x.from===tom?'明日':md(x.from)}${x.to===x.from?'だけ':'から'}`:x.to?(x.to===today?'今日限り':md(x.to)+'まで'):'';
 const tags=x=>{const l=lim(x);return `<span class="tags">${l?`<span class="${x.to===today||soon(x)?'lt':''}">${l}</span>`:''}${jp(x)?'<span class="jp">国産</span>':x.o?`<span>${esc(x.o)}</span>`:''}</span>`};
-const fl=s=>(feed?.flyers?.[s]||[]).filter(f=>f.to>=today),fu=(s,id)=>encodeURI(sh(s)[3])+'/leaflets/'+encodeURIComponent(id);
+const fl=s=>(feed?.flyers?.[s]||[]).filter(f=>f.to>=today),fu=(s,id)=>/^https:\/\//.test(id)?esc(encodeURI(id)):encodeURI(sh(s)[3])+'/leaflets/'+encodeURIComponent(id);
 const ok=s=>{const v=$('shop').value,k=v.slice(2);return !v||(v[0]==='a'?sh(s)?.[2]===k:v[0]==='c'?sh(s)?.[4]===k:s===k)};
 const near=x=>[...x.s].sort((p,q)=>(view==='search'?ok(q)-ok(p):0)||ord[p]-ord[q]),where=x=>esc(nm(near(x)[0]))+(x.s.length>1?` ほか${x.s.length-1}店`:'');
 const mix=a=>{const g={};a.forEach(x=>(g[sh(x.s[0])?.[4]]??=[]).push(x));const q=Object.values(g),o=[];for(let i=0;q.some(l=>l[i]);i++)q.forEach(l=>l[i]&&o.push(l[i]));return o}; // 同じチェーンを続けない
@@ -317,7 +348,7 @@ function home(){
  $('hero').innerHTML=h?`${art(h)}<div>${tags(h)}${name(h)}<span class="meta">${[esc(h.spec),where(h)].filter(Boolean).join('<br>')}</span>${yen(h)}${addB(h,1)}</div><p>${esc(h.why)}</p>`:'<p>今日のおすすめは次の更新で入ります。</p>';
  $('picks').innerHTML=p.slice(1).map(card).join('');
  $('aisles').innerHTML=AK.map(c=>`<button type="button" data-c="${c}">${pic(A[c],c)}<span>${c}</span><span>${all.filter(x=>x.c===c).length}品</span></button>`).join('');
- const n=mix(all.filter(soon));$('next').hidden=!n.length;$('nexts').innerHTML=n.slice(0,6).map(card).join('');
+ const n=all.filter(soon).sort((a,b)=>a.from<b.from?-1:a.from>b.from?1:ord[a.s[0]]-ord[b.s[0]]);$('next').hidden=!n.length;$('nexts').innerHTML=n.slice(0,10).map(card).join('');
 }
 function sheet(x){
  const s=x.s[0],u=sh(s)?(x.l?fu(s,x.l):encodeURI(sh(s)[3])):'';
@@ -335,7 +366,7 @@ const open=new Set([S[0][2]]);
 function shops(){
  document.querySelectorAll('#slist details').forEach(e=>e.open?open.add(e.dataset.d):open.delete(e.dataset.d));
  const n={};deals().forEach(x=>x.s.forEach(s=>n[s]=(n[s]||0)+1));
- $('slist').innerHTML=[...new Set(S.map(s=>s[2]))].map(a=>{const l=S.filter(s=>s[2]===a);return `<details ${open.has(a)?'open':''} data-d="${a}"><summary><h2>${a}</h2><span class="meta">${l.length}店</span></summary><ul>${l.map(s=>{const f=fl(s[0]);return `<li><div><b>${s[1]}</b>${n[s[0]]?`<button type="button" class="in" data-s="${s[0]}">お買い得 ${n[s[0]]}品を見る</button>`:'<span class="meta">今日は価格を取れていません</span>'}</div>${f.length?`<div class="fly">${f.map(v=>`<a href="${fu(s[0],v.id)}" target="_blank" rel="noopener" aria-label="${s[1]} ${esc(v.t)}のチラシを開く">${esc(v.t)}</a>`).join('')}</div>`:`<a href="${encodeURI(s[3])}" target="_blank" rel="noopener" aria-label="${s[1]}のページを開く">店のページ</a>`}</li>`}).join('')}</ul></details>`}).join('');
+ $('slist').innerHTML=[...new Set(S.map(s=>s[2]))].map(a=>{const l=S.filter(s=>s[2]===a);return `<details ${open.has(a)?'open':''} data-d="${a}"><summary><h2>${a}</h2><span class="meta">${l.length}店</span></summary><ul>${l.map(s=>{const f=fl(s[0]);return `<li><div><b>${s[1]}</b>${n[s[0]]?`<button type="button" class="in" data-s="${s[0]}">お買い得 ${n[s[0]]}品を見る</button>`:'<span class="meta">今日は価格を取れていません</span>'}</div>${f.length?`<div class="fly">${f.map(v=>`<a href="${fu(s[0],v.id)}" target="_blank" rel="noopener" aria-label="${s[1]} ${esc(v.t)}のチラシを開く">${esc(v.t)}</a>`).join('')}</div>`:`<a href="${encodeURI(s[3])}" target="_blank" rel="noopener" aria-label="${s[1]}のページを開く">${/google.com\/maps/.test(s[3])?"地図":"店のページ"}</a>`}</li>`}).join('')}</ul></details>`}).join('');
 }
 const cats=()=>{$('cats').innerHTML=C.map(c=>`<button type="button" aria-pressed="${c===cat}">${c}</button>`).join('')};
 const marks=()=>document.querySelectorAll('[data-a]').forEach(b=>{const x=reg.get(b.dataset.a);if(!x)return;const m=!!has(x);b.setAttribute('aria-pressed',m);b.setAttribute('aria-label',`${x.n}を${m?'メモから外す':'メモに入れる'}`);b.innerHTML=b.className==='add'?(m?OK:PLUS):m?'メモ済み':'メモに入れる'});
@@ -366,7 +397,7 @@ document.addEventListener('click',async e=>{
 $('memos').onchange=e=>{const m=memo.find(m=>m.id===e.target.dataset.k);if(m){const{id,...o}=m;setM(id,{...o,done:e.target.checked})}};
 $('own').onsubmit=async e=>{e.preventDefault();const n=$('ownt').value.trim();if(!n)return;if(!ready)return toast('準備中です。少し待ってからもう一度どうぞ。');await addMemo({k:'',n,p:null,s:''});$('ownt').value=''};
 const opt=(l,k,a)=>`<optgroup label="${l}">${a.map(v=>`<option value="${k}:${v}">${v}</option>`).join('')}</optgroup>`,uniq=i=>[...new Set(S.map(s=>s[i]))];
-$('shop').innerHTML='<option value="">すべての店</option>'+opt('方面で選ぶ','a',uniq(2))+opt('チェーンで選ぶ','c',uniq(4).filter(c=>S.filter(s=>s[4]===c).length>1||/ビッグハウス|アークス|ロピア|むらぬし/.test(c)))+'<optgroup label="選んだ店" id="one" hidden></optgroup>';
+$('shop').innerHTML='<option value="">すべての店</option>'+opt('方面で選ぶ','a',uniq(2))+opt('チェーンで選ぶ','c',uniq(4).filter(c=>S.filter(s=>s[4]===c).length>1||/ビッグハウス|アークス|ロピア|むらぬし|コスパ/.test(c)))+'<optgroup label="選んだ店" id="one" hidden></optgroup>';
 $('q').oninput=$('shop').onchange=$('sort').onchange=$('jp').onchange=list;
 $('clr').innerHTML=PLUS;$('clr').onclick=()=>{$('q').value='';list();$('q').focus()};$('reset').onclick=()=>find('すべて','');
 $('tabs').innerHTML=TABS.map(([i,l,p])=>`<a href="#${i}" id="t-${i}">${I(p)}${l}${i==='memo'?'<span id="n" hidden></span>':''}</a>`).join('');

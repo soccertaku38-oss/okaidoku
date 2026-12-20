@@ -86,7 +86,7 @@ button,input,select{font:inherit;color:inherit}button{cursor:pointer;touch-actio
 #slist a,.fly a{min-height:44px;display:flex;align-items:center;padding:0 16px;background:var(--tint);border-radius:10px;color:var(--link);font-weight:700;text-decoration:none;font-size:14px;flex:none}
 .fly{grid-column:1/-1;display:flex;gap:8px;overflow-x:auto;margin:0 -18px;padding:0 18px 4px;scrollbar-width:none}
 </style>
-<main id="v-shops" hidden><div class="top band"><h1>お店とチラシ</h1><p class="sub" style="color:var(--ink)">富沢駅からおよそ15km以内＋利府・コストコ富谷の、198店です。</p></div><div class="band" style="padding-top:0"><div id="slist"></div>
+<main id="v-shops" hidden><div class="top band"><h1>お店とチラシ</h1><p class="sub" style="color:var(--ink)">富沢駅からおよそ15km以内＋利府・コストコ富谷の、219店です。</p></div><div class="band" style="padding-top:0"><div id="slist"></div>
 <p class="sub" style="margin-top:22px">特売の情報は、各店の公式ページ、「くふう トクバイ」、「LINEチラシ」で調べたものです。ネットにチラシを出していない店は、地図を開きます。価格は税込です。同じチェーンでも店によって扱いや値段が違うことがあり、店頭の表示が優先です。ブラジル産・中国産・タイ産とわかった品は載せていません。画像はイメージです（Microsoft Fluent Emoji、MITライセンス）。</p></div></main>
 
 <style>
@@ -148,6 +148,8 @@ const S=[
 ["ter", "テルマート 鈎取", "富沢・長町・太白区", "https://www.google.com/maps/search/?api=1&query=テルマート 仙台市太白区鈎取", "テルマート"],
 ["sk", "サトー商会 鹿野店", "富沢・長町・太白区", "https://www.google.com/maps/search/?api=1&query=サトー商会 鹿野店", "サトー商会"],
 ["dk113", "ドン・キホーテ 仙台南店", "富沢・長町・太白区", "https://www.donki.com/store/shop_detail.php?shop_id=113", "ドン・キホーテ"],
+["yatk", "八木高商店 八木山弥生町", "富沢・長町・太白区", "https://maps.google.com/maps?cid=5097194243650541951", "直売所・市場"],
+["sashi", "佐重ショッピングセンター 向山", "富沢・長町・太白区", "https://maps.google.com/maps?cid=3537930510308946639", "地元スーパー"],
 ["373565", "ウジエスーパー ワコー河原町店", "若林区", "ウジエスーパー/373565", "ウジエスーパー"],
 ["261596", "イオンエクスプレス 仙台古城店", "若林区", "イオンエクスプレス/261596", "イオンエクスプレス"],
 ["11120", "ヨークベニマル 若林店", "若林区", "ヨークベニマル/11120", "ヨークベニマル"],
@@ -170,6 +172,9 @@ const S=[
 ["sma", "サン・マルシェ 荒井店", "若林区", "https://www.google.com/maps/search/?api=1&query=サン・マルシェ 荒井店", "サン・マルシェ"],
 ["toa", "TOAmart 仙台店", "若林区", "https://www.google.com/maps/search/?api=1&query=TOAmart 仙台店", "TOAmart"],
 ["dk167", "ドン・キホーテ 六丁の目店", "若林区", "https://www.donki.com/store/shop_detail.php?shop_id=167", "ドン・キホーテ"],
+["crt", "キャロット 白萩町店", "若林区", "https://maps.google.com/maps?cid=2075679031880340362", "地元スーパー"],
+["ichd", "市場の台所（杜の市場内）", "若林区", "https://maps.google.com/maps?cid=1275272550147629772", "全日食チェーン"],
+["mlien", "マルシェ リアン（藤塚）", "若林区", "https://maps.google.com/maps?cid=9666900068291863520", "直売所・市場"],
 ["cosp", "フードデポ コスパ 杜せきのした店", "名取・閖上", "https://chirashi.line.me/branches/6a509fa9d6adbe17cc7a1c15", "フードデポ コスパ"],
 ["dp", "デイリーポート新鮮館 中田店", "名取・閖上", "https://dailyport.jp/shop/nakata/", "デイリーポート新鮮館"],
 ["fg", "フーズガーデン ゆりあげ食彩館", "名取・閖上", "https://chirashi.line.me/branches/6461d897b17fc5034a61bd8c", "食品館イトー"],
@@ -190,6 +195,7 @@ const S=[
 ["ms", "ムサシ 名取店（ホームセンター）", "名取・閖上", "https://chirashi.line.me/branches/67fdef21415f1b62d8ef2b4e", "ムサシ"],
 ["42849", "トライアル 名取店", "名取・閖上", "https://chirashi.line.me/branches/5dd35c0308bb2818883ff746", "トライアル"],
 ["asa", "ゆりあげ港朝市", "名取・閖上", "https://www.google.com/maps/search/?api=1&query=ゆりあげ港朝市", "直売所・市場"],
+["ajiw", "やさいの駅 あじわいの朝 名取店", "名取・閖上", "https://maps.google.com/maps?cid=6482822933500184296", "直売所・市場"],
 ["6474", "西友 五橋店", "青葉区", "https://www.seiyu.co.jp/flyer/chirashi/#areaTohoku", "西友"],
 ["tkk", "つかさ屋 栗生店", "青葉区", "http://tsukasaya.com/", "つかさ屋"],
 ["261595", "イオンエクスプレス 仙台北目町店", "青葉区", "イオンエクスプレス/261595", "イオンエクスプレス"],
@@ -237,6 +243,9 @@ const S=[
 ["dk125", "MEGAドン・キホーテ 仙台台原店", "青葉区", "https://www.donki.com/store/shop_detail.php?shop_id=125", "ドン・キホーテ"],
 ["dk503", "ドン・キホーテ 仙台駅西口本店", "青葉区", "https://www.donki.com/store/shop_detail.php?shop_id=503", "ドン・キホーテ"],
 ["dk160", "ドン・キホーテ 晩翠通り店", "青葉区", "https://www.donki.com/store/shop_detail.php?shop_id=160", "ドン・キホーテ"],
+["sasa", "仙台朝市", "青葉区", "https://maps.google.com/maps?cid=15994269667240253324", "直売所・市場"],
+["kaitaku", "みやぎ・みちのく開拓市場", "青葉区", "https://maps.google.com/maps?cid=7928476070254011950", "直売所・市場"],
+["kam", "北野エース 仙台三越店", "青葉区", "https://maps.google.com/maps?cid=5481670472251865310", "北野エース"],
 ["291672", "ロピア 仙台ヨドバシ店", "宮城野区", "https://magazine.lopia.co.jp/stores/9ppsikOBcqWxIpKG6hiz", "ロピア"],
 ["tkh", "つかさ屋 東仙台店", "宮城野区", "http://tsukasaya.com/", "つかさ屋"],
 ["tsu", "鶴ヶ谷生鮮いちば", "宮城野区", "https://www.google.com/maps/search/?api=1&query=鶴ヶ谷生鮮いちば", "直売所・市場"],
@@ -267,6 +276,7 @@ const S=[
 ["914", "ヤマザワ 中野栄店", "宮城野区", "ヤマザワ/914", "ヤマザワ"],
 ["366262", "サトー商会 中野栄店", "宮城野区", "サトー商会/366262", "サトー商会"],
 ["fmt", "フレッシュマートタイヨー 東仙台店", "宮城野区", "https://www.google.com/maps/search/?api=1&query=フレッシュマートタイヨー 東仙台店", "フレッシュマートタイヨー"],
+["kag", "北野エース Grocer’s 三井アウトレットパーク仙台港店", "宮城野区", "https://maps.google.com/maps?cid=9559983691410941636", "北野エース"],
 ["3018", "みやぎ生協 黒松店", "泉区", "みやぎ生協/3018", "みやぎ生協"],
 ["tkt", "つかさ屋 高森店", "泉区", "http://tsukasaya.com/", "つかさ屋"],
 ["3016", "みやぎ生協 南光台店", "泉区", "みやぎ生協/3016", "みやぎ生協"],
@@ -296,6 +306,9 @@ const S=[
 ["76595", "食品館イトー 仙台泉店", "泉区", "イトーチェーン/76595", "食品館イトー"],
 ["9686", "ヨークベニマル 泉古内店", "泉区", "ヨークベニマル/9686", "ヨークベニマル"],
 ["zs", "ザ・ビッグエクスプレス 将監店", "泉区", "https://www.google.com/maps/search/?api=1&query=ザ・ビッグエクスプレス将監店", "ザ・ビッグ"],
+["kas", "北野エース 仙台セルバ店", "泉区", "https://maps.google.com/maps?cid=442613229628451042", "北野エース"],
+["yzs", "ヤマザワ 住吉台店", "泉区", "https://maps.google.com/maps?cid=14855912713969825676", "ヤマザワ"],
+["grm", "グリーンマート 桂店", "泉区", "https://maps.google.com/maps?cid=5718135998484212791", "地元スーパー"],
 ["11386", "ザ・ビッグ 多賀城鶴ヶ谷店", "多賀城・利府", "ザ・ビッグ/11386", "ザ・ビッグ"],
 ["dpr", "デイリーポート新鮮館 利府店", "多賀城・利府", "https://dailyport.jp/shop/rifu/", "デイリーポート新鮮館"],
 ["921", "ヤマザワ 多賀城店", "多賀城・利府", "ヤマザワ/921", "ヤマザワ"],
@@ -308,6 +321,14 @@ const S=[
 ["56923", "ウジエスーパー 利府店", "多賀城・利府", "ウジエスーパー/56923", "ウジエスーパー"],
 ["br", "週末びっくり市 利府店", "多賀城・利府", "週末びっくり市/172446", "週末びっくり市"],
 ["mir", "ミラックマツヤ", "多賀城・利府", "https://www.google.com/maps/search/?api=1&query=ミラックマツヤ 多賀城市", "ミラックマツヤ"],
+["ybr1", "ヨークベニマル 利府店（加瀬）", "多賀城・利府", "https://maps.google.com/maps?cid=17658579358394948783", "ヨークベニマル"],
+["ybr2", "ヨークベニマル 利府町神谷沢の店", "多賀城・利府", "https://maps.google.com/maps?cid=3346090273980677677", "ヨークベニマル"],
+["ytk", "やまとく 本店（利府）", "多賀城・利府", "https://maps.google.com/maps?cid=9602855725121725565", "地元スーパー"],
+["trr", "トライアル 利府店", "多賀城・利府", "https://maps.google.com/maps?cid=12438919879799279855", "トライアル"],
+["tbr", "ザ・ビッグ 利府店", "多賀城・利府", "https://maps.google.com/maps?cid=18158549000051621828", "ザ・ビッグ"],
+["tba", "ザ・ビッグ 利府青山店", "多賀城・利府", "https://maps.google.com/maps?cid=3606450307710281890", "ザ・ビッグ"],
+["cpr", "みやぎ生協 利府店", "多賀城・利府", "https://maps.google.com/maps?cid=15863064375047139042", "みやぎ生協"],
+["cpo", "みやぎ生協 大代店", "多賀城・利府", "https://maps.google.com/maps?cid=2073545410417160078", "みやぎ生協"],
 ["cos", "コストコ 富谷倉庫店", "富谷", "https://www.costco.co.jp/store-finder/Tomiya", "コストコ"],
 ["dpt", "デイリーポート新鮮館 富谷店", "富谷", "https://dailyport.jp/shop/tomiya/", "デイリーポート新鮮館"]
 ].map(s=>[s[0],s[1],s[2],/^http/.test(s[3])?s[3]:T+s[3],s[4].startsWith('イオン')?'イオン':s[4].startsWith('ザ・ビッグ')?'ザ・ビッグ':s[4]]);

@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>お買い得チラシ帳</title>
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="theme-color" content="#dcefd6">
+<meta name="apple-mobile-web-app-title" content="お買い得">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LINE+Seed+JP:wght@400;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121a16);--ink:light-dark(#1d2f26,#eaf3ec);--sub:light-dark(#5f6f66,#a7b8ad);--top:light-dark(#dcefd6,#1d3327);--pri:light-dark(#1d6b4c,#2f8a65);--link:light-dark(#1d6b4c,#8fd6b1);--red:light-dark(#d6352a,#ff8f82);--line:light-dark(#e6ece7,#2a372f);--card:light-dark(#fff,#1a241e);--tint:light-dark(#f2f6f1,#223029);--sh:light-dark(#1d4a331f,#0007)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 "LINE Seed JP","Hiragino Sans","Noto Sans JP",sans-serif;overflow-x:clip;padding-bottom:calc(88px + env(safe-area-inset-bottom,0px));font-feature-settings:"palt"}
+h1,h2,h3{font-weight:800;line-height:1.3;margin:0}h1{font-size:32px;letter-spacing:.01em}h2{font-size:21px}
+.band{padding:20px max(18px,calc((100vw - 960px)/2))}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--pri);outline-offset:2px}a{color:inherit}ul{list-style:none;margin:0;padding:0}svg,img{display:block}
+.sub{color:var(--sub);font-size:14px;margin:4px 0 0}[hidden]{display:none!important}
+.yen{font-weight:800;line-height:1;color:var(--red);white-space:nowrap;font-size:24px}.yen small{font-size:.54em;font-weight:700;margin-left:2px}
+.meta{font-size:13px;color:var(--sub);display:block;line-height:1.5}
+.tags{display:flex;flex-wrap:wrap;gap:4px 6px;font-size:13px;line-height:1.4;font-weight:700}.lt{color:var(--red)}.jp{color:var(--link)}.tags span+span::before{content:"";display:inline-block;width:3px;height:3px;border-radius:50%;background:var(--sub);vertical-align:middle;margin-right:6px}
+.art{display:grid;place-items:center;border-radius:16px;background:var(--t,var(--tint))}.art img{width:66%;height:auto;aspect-ratio:1;object-fit:contain}
+.c0{--t:light-dark(#fdeceb,#3a2523)}.c1{--t:light-dark(#e6f2f9,#1e303b)}.c2{--t:light-dark(#eaf5e3,#24361f)}.c3{--t:light-dark(#fdf0df,#3a2e1d)}.c4{--t:light-dark(#fbf5dc,#37321d)}.c5{--t:light-dark(#ebeffb,#262c40)}.c6{--t:light-dark(#f3edf8,#31293a)}
+.add{width:44px;height:44px;border-radius:50%;border:0;background:var(--card);color:var(--link);box-shadow:0 2px 8px var(--sh);padding:0;display:grid;place-items:center;flex:none}
+.add svg{width:20px;height:20px}.add[aria-pressed=true]{background:var(--pri);color:#fff}
+.wide{min-height:50px;padding:0 24px;border:0;border-radius:12px;background:var(--pri);color:#fff;font-weight:700;white-space:nowrap;display:inline-grid;place-items:center;text-decoration:none}
+.wide[aria-pressed=true],.line2{background:none;color:var(--link);box-shadow:inset 0 0 0 2px var(--pri)}
+.open{border:0;background:none;padding:0;text-align:start;font-weight:700;line-height:1.45;overflow-wrap:anywhere}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+.hero{background:var(--top);overflow:hidden;position:relative;padding-bottom:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);align-items:end;gap:4px}
+.hero>div{align-self:center;padding-bottom:20px;z-index:1}.hero h1{font-size:clamp(31px,8.600vw,52px);line-height:1.2}.hero>img{width:calc(100% + 26px);height:auto;max-width:440px;justify-self:end;margin:0 -26px -14px 0}
+#day{margin:8px 0 0;font-size:14px;font-weight:700}
+#hero:not(:empty){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:center;margin-bottom:26px}
+#hero .art{aspect-ratio:1;border-radius:24px}#hero .art img{width:74%}
+#hero .open{font-size:20px;font-weight:800;margin:4px 0 6px}#hero .yen{font-size:clamp(34px,10vw,48px);margin:12px 0 14px;display:block}
+#hero p{grid-column:1/-1;margin:-4px 0 0;font-size:14px;color:var(--sub)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:22px 14px}
+.cards li{display:flex;flex-direction:column;gap:4px;position:relative}.cards .art{aspect-ratio:1.18;margin-bottom:5px}.cards .add{position:absolute;right:8px;top:8px}
+.cards .open{font-size:15px}.cards .yen{margin-top:3px}
+.h{display:flex;justify-content:space-between;align-items:center;margin:34px 0 14px}.h a{font-weight:700;font-size:14px;color:var(--link);min-height:44px;display:grid;place-items:center}
+#aisles{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:14px 10px}
+#aisles button{border:0;background:none;padding:0;font-size:13px;font-weight:700;line-height:1.35}#aisles .art{aspect-ratio:1;border-radius:20px;margin-bottom:6px}#aisles .art img{width:70%}#aisles span:last-child{display:block;font-weight:400;color:var(--sub)}
+</style>
+<main id="v-home"><div class="hero band"><div><h1>今日の<br>お買い得</h1><p id="day" role="status">読み込んでいます…</p></div><img src="img/cover.webp" alt="" width="840" height="593"></div>
+<div class="band" style="padding-top:22px"><div id="hero"></div><ul id="picks" class="cards"></ul>
+<div class="h"><h2>売り場から探す</h2></div><div id="aisles"></div>
+<div id="next" hidden><div class="h"><h2>これからの特売</h2></div><ul id="nexts" class="cards"></ul></div></div></main>
+
+<style>
+.find{position:sticky;top:0;z-index:4;background:var(--bg);border-bottom:1px solid var(--line);padding-block:12px 10px}
+.box{position:relative}.box input{width:100%;min-height:50px;font-size:16px;padding:0 50px 0 46px;border:0;border-radius:12px;background:var(--tint);appearance:none}
+.box input::-webkit-search-cancel-button{display:none}.box>svg{position:absolute;left:16px;top:15px;width:20px;height:20px;pointer-events:none;color:var(--sub)}
+#clr{position:absolute;right:3px;top:3px;width:44px;height:44px;border:0;background:none;display:grid;place-items:center}#clr svg{width:18px;height:18px;transform:rotate(45deg)}
+#cats{display:flex;gap:4px;overflow-x:auto;margin:8px -18px 0;padding:2px 14px;scrollbar-width:none}#cats::-webkit-scrollbar{display:none}
+#cats button{flex:none;min-height:44px;padding:0 14px;border:0;border-radius:99px;background:none;font-weight:700;font-size:15px;color:var(--sub)}#cats [aria-pressed=true]{background:var(--pri);color:#fff}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.two select{width:100%;min-height:46px;font-size:16px;padding:0 10px;border:1px solid var(--line);border-radius:12px;background:var(--card);font-weight:700;text-overflow:ellipsis}
+.line{display:flex;justify-content:space-between;align-items:center;margin:6px 0 10px}.line p{margin:0}.line label{display:flex;align-items:center;gap:8px;min-height:46px;font-weight:700;cursor:pointer}.line input{width:22px;height:22px;margin:0;accent-color:#1d6b4c}
+#none{padding:28px 0;text-align:center}
+</style>
+<main id="v-search" hidden><div class="find band"><div class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><input id="q" type="search" enterkeyhint="search" autocomplete="off" placeholder="牛乳、豚、米など" aria-label="商品名で探す"><button id="clr" type="button" aria-label="入力を消す" hidden></button></div><div id="cats" role="group" aria-label="売り場"></div></div>
+<div class="band" style="padding-top:14px"><div class="two"><select id="shop" aria-label="店で絞り込む"></select><select id="sort" aria-label="並べ替え"><option value="near">いろんな店を順に</option><option value="price">安い順</option></select></div>
+<div class="line"><p class="sub" id="count" role="status"></p><label><input type="checkbox" id="jp">国産だけ</label></div><ul id="list" class="cards"></ul><div id="none" hidden><p>合う品がありません。</p><button class="wide" id="reset" type="button">絞り込みを全部外す</button></div></div></main>
+
+<style>
+.top{background:var(--top)}#sum{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-top:12px}#sum p{margin:0;font-weight:700;font-size:15px}#sum .yen{font-size:32px;color:var(--ink)}
+#memos h2{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:22px 0 0;font-size:17px}#memos h2 a{font-size:14px;color:var(--link);min-height:44px;display:flex;align-items:center;flex:none}
+#memos li{display:flex;align-items:center;border-top:1px solid var(--line)}
+#memos label{flex:1;display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:12px;align-items:center;min-height:62px;padding:6px 0;font-weight:700;cursor:pointer}
+#memos input{width:26px;height:26px;margin:0;accent-color:#1d6b4c}#memos .yen{font-size:18px}#memos .done label{text-decoration:line-through;opacity:.45}
+#memos li button{width:44px;height:48px;border:0;background:none;color:var(--sub);display:grid;place-items:center;flex:none}#memos li button svg{width:16px;height:16px;transform:rotate(45deg)}
+#own{display:flex;gap:8px}#own input{flex:1;min-height:50px;font-size:16px;padding:0 16px;border:0;border-radius:12px;background:var(--tint)}
+.empty{text-align:center;padding:34px 0}.empty img{width:130px;margin:0 auto 10px}.empty p{margin:0 0 18px}
+</style>
+<main id="v-memo" hidden><div class="top band"><h1>買い物メモ</h1><div id="sum"></div></div><div class="band"><form id="own"><input id="ownt" autocomplete="off" placeholder="ほかに買うもの" aria-label="ほかに買うもの"><button class="wide">追加</button></form><div id="memos"></div><p class="sub" style="margin-top:24px">メモはあなただけに見えます。<span id="loc" hidden>この端末にだけ保存されます。</span></p></div></main>
+
+<style>
+#slist details{border-bottom:1px solid var(--line)}#slist summary{display:flex;align-items:center;justify-content:space-between;min-height:64px;cursor:pointer;list-style:none}#slist summary::-webkit-details-marker{display:none}
+#slist summary h2{font-size:18px}#slist summary .meta{font-size:15px;display:flex;align-items:center;gap:12px}#slist summary .meta::after{content:"";width:9px;height:9px;border:solid var(--link);border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-2px,-2px)}#slist [open] summary .meta::after{transform:rotate(225deg) translate(-2px,-2px)}
+#slist li{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 10px;min-height:66px;border-top:1px solid var(--line);padding:8px 0}
+#slist b{font-weight:700;display:block;line-height:1.4}#slist .in{border:0;background:none;padding:0;color:var(--red);font-weight:700;font-size:14px;min-height:32px}
+#slist a,.fly a{min-height:44px;display:flex;align-items:center;padding:0 16px;background:var(--tint);border-radius:10px;color:var(--link);font-weight:700;text-decoration:none;font-size:14px;flex:none}
+.fly{grid-column:1/-1;display:flex;gap:8px;overflow-x:auto;margin:0 -18px;padding:0 18px 4px;scrollbar-width:none}
+</style>
+<main id="v-shops" hidden><div class="top band"><h1>お店とチラシ</h1><p class="sub" style="color:var(--ink)">富沢駅からおよそ15km以内と利府のスーパー、163店です。</p></div><div class="band" style="padding-top:0"><div id="slist"></div>
+<p class="sub" style="margin-top:22px">特売の情報は「くふう トクバイ」の各店ページとチラシで調べたものです（ムサシはLINEチラシ、イオン富沢はチラシプラスへのリンク）。価格は税込です。同じチェーンでも店によって扱いや値段が違うことがあり、店頭の表示が優先です。ブラジル産・中国産・タイ産とわかった品は載せていません。画像はイメージです（Microsoft Fluent Emoji、MITライセンス）。</p></div></main>
+
+<style>
+dialog{border:0;padding:0;color:var(--ink);background:var(--card);width:100%;max-width:560px;margin:auto auto 0;border-radius:24px 24px 0 0;max-height:88dvh;overflow-y:auto}dialog::backdrop{background:#0b1a1299}
+@media(min-width:640px){dialog{margin:auto;border-radius:24px}}
+#sheet .art{height:190px;border-radius:0}#sheet .art img{width:150px}#sheet .bd{padding:18px 20px calc(22px + env(safe-area-inset-bottom,0px))}
+#sheet h2{font-size:22px;margin:6px 0}#sheet .yen{font-size:40px;display:block;margin:14px 0 4px}#sheet .act{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0}#sheet .act .wide{padding:0 8px;text-align:center}
+#sheet h3{font-size:15px;margin:16px 0 4px}#sheet p{margin:0;font-size:14px;color:var(--sub);line-height:1.8}#x{position:sticky;float:right;top:12px;margin:12px 12px -56px 0;z-index:2}#x svg{transform:rotate(45deg)}
+#tabs{position:fixed;inset:auto 0 0;z-index:6;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom,0px)}
+#tabs a{flex:1;max-width:170px;min-height:66px;display:grid;place-content:center;justify-items:center;gap:4px;text-decoration:none;font-size:13px;font-weight:700;color:var(--sub);position:relative;line-height:1.1}
+#tabs svg{width:25px;height:25px}#tabs [aria-current]{color:var(--link)}#tabs [aria-current] svg{fill:color-mix(in srgb,currentColor 22%,transparent)}
+#n{position:absolute;top:5px;left:calc(50% + 7px);background:var(--red);color:var(--bg);border-radius:99px;min-width:20px;height:20px;font-size:13px;line-height:20px;text-align:center;padding:0 5px}
+#toast{position:fixed;left:16px;right:16px;bottom:calc(80px + env(safe-area-inset-bottom,0px));z-index:7;max-width:460px;margin:auto;background:var(--ink);color:var(--bg);border-radius:14px;padding:6px 8px 6px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:54px;font-weight:700}
+#toast button{border:0;background:none;color:inherit;font-weight:700;min-height:44px;padding:0 12px;text-decoration:underline;text-underline-offset:3px;flex:none}
+</style>
+<dialog id="sheet" aria-label="品物の詳しい情報"></dialog>
+<div id="toast" role="status" hidden><span></span><button type="button">元に戻す</button></div>
+<nav id="tabs" aria-label="画面の切り替え"></nav>
+
+<script>
+{
+const $=i=>document.getElementById(i),T='https://tokubai.co.jp/';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+// 店の一覧：[番号, 店名, 方面, ページ, チェーン]。富沢に近い方面から順
+const S=[
+["yb", "ヨークベニマル 富沢西店", "富沢・長町・太白区", "ヨークベニマル/126928", "ヨークベニマル"],
+["cp", "みやぎ生協 富沢店", "富沢・長町・太白区", "みやぎ生協/3000", "みやぎ生協"],
+["it", "イオン 仙台富沢店", "富沢・長町・太白区", "https://chirashiplus.jp/stores/?todofuken=宮城県&city=仙台市太白区&category=1", "イオン"],
+["gt", "業務スーパー 富沢店", "富沢・長町・太白区", "業務スーパー/263443", "業務スーパー"],
+["bh", "ビッグハウス 大野田店", "富沢・長町・太白区", "ビッグハウス/115611", "ビッグハウス"],
+["14932", "みやぎ生協 長町店", "富沢・長町・太白区", "みやぎ生協/14932", "みやぎ生協"],
+["6466", "西友 ザ・モール仙台長町", "富沢・長町・太白区", "ザ・モール/6466", "西友"],
+["uj", "ウジエスーパー 長町店", "富沢・長町・太白区", "ウジエスーパー/8697", "ウジエスーパー"],
+["9689", "ヨークベニマル あすと長町店", "富沢・長町・太白区", "ヨークベニマル/9689", "ヨークベニマル"],
+["9975", "ヨークベニマル 太子堂店", "富沢・長町・太白区", "ヨークベニマル/9975", "ヨークベニマル"],
+["15346", "みやぎ生協 太子堂店", "富沢・長町・太白区", "みやぎ生協/15346", "みやぎ生協"],
+["3001", "みやぎ生協 西多賀店", "富沢・長町・太白区", "みやぎ生協/3001", "みやぎ生協"],
+["8699", "ウジエスーパー 西多賀店", "富沢・長町・太白区", "ウジエスーパー/8699", "ウジエスーパー"],
+["ak", "イオンスーパーセンター 鈎取店", "富沢・長町・太白区", "イオンスーパーセンター/16381", "イオンスーパーセンター"],
+["9655", "ヨークベニマル 山田鈎取店", "富沢・長町・太白区", "ヨークベニマル/9655", "ヨークベニマル"],
+["42258", "ヨークベニマル 仙台西の平店", "富沢・長町・太白区", "ヨークベニマル/42258", "ヨークベニマル"],
+["2998", "みやぎ生協 八木山店", "富沢・長町・太白区", "みやぎ生協/2998", "みやぎ生協"],
+["11391", "ザ・ビッグ 仙台郡山店", "富沢・長町・太白区", "ザ・ビッグ/11391", "ザ・ビッグ"],
+["373566", "ウジエスーパー 広瀬橋店", "富沢・長町・太白区", "ウジエスーパー/373566", "ウジエスーパー"],
+["9656", "ヨークベニマル 柳生店", "富沢・長町・太白区", "ヨークベニマル/9656", "ヨークベニマル"],
+["2999", "みやぎ生協 柳生店", "富沢・長町・太白区", "みやぎ生協/2999", "みやぎ生協"],
+["366263", "サトー商会 柳生店", "富沢・長町・太白区", "サトー商会/366263", "サトー商会"],
+["6467", "西友 南仙台店", "富沢・長町・太白区", "西友/6467", "西友"],
+["yz", "ヤマザワ 中田店", "富沢・長町・太白区", "ヤマザワ/911", "ヤマザワ"],
+["8698", "ウジエスーパー 袋原店", "富沢・長町・太白区", "ウジエスーパー/8698", "ウジエスーパー"],
+["13544", "サン・マルシェ 東中田店", "富沢・長町・太白区", "サン・マルシェ/13544", "サン・マルシェ"],
+["6468", "西友 太白店", "富沢・長町・太白区", "西友/6468", "西友"],
+["123794", "ヨークベニマル 茂庭店", "富沢・長町・太白区", "ヨークベニマル/123794", "ヨークベニマル"],
+["916", "ヤマザワ 茂庭店", "富沢・長町・太白区", "ヤマザワ/916", "ヤマザワ"],
+["266147", "主婦の店 さいち（秋保）", "富沢・長町・太白区", "主婦の店/266147", "主婦の店"],
+["373565", "ウジエスーパー ワコー河原町店", "若林区", "ウジエスーパー/373565", "ウジエスーパー"],
+["261596", "イオンエクスプレス 仙台古城店", "若林区", "イオンエクスプレス/261596", "イオンエクスプレス"],
+["11120", "ヨークベニマル 若林店", "若林区", "ヨークベニマル/11120", "ヨークベニマル"],
+["9668", "ヨークベニマル 遠見塚店", "若林区", "ヨークベニマル/9668", "ヨークベニマル"],
+["2997", "みやぎ生協 南小泉店", "若林区", "みやぎ生協/2997", "みやぎ生協"],
+["366260", "サトー商会 南小泉店", "若林区", "サトー商会/366260", "サトー商会"],
+["mu", "生鮮館むらぬし 大和町店", "若林区", "生鮮館むらぬし/14799", "生鮮館むらぬし"],
+["9654", "ヨークベニマル ヨークマルシェ大和町店", "若林区", "ヨークベニマル/9654", "ヨークベニマル"],
+["6469", "西友 大和町店", "若林区", "西友/6469", "西友"],
+["261593", "イオンエクスプレス 仙台五橋駅前店", "若林区", "イオンエクスプレス/261593", "イオンエクスプレス"],
+["2994", "みやぎ生協 新寺店", "若林区", "みやぎ生協/2994", "みやぎ生協"],
+["170807", "イオンスタイル 仙台卸町", "若林区", "イオンスタイル/170807", "イオンスタイル"],
+["17018", "ヨークベニマル 仙台六丁の目店", "若林区", "ヨークベニマル/17018", "ヨークベニマル"],
+["42312", "みやぎ生協 荒井店", "若林区", "みやぎ生協/42312", "みやぎ生協"],
+["913", "ヤマザワ 荒井店", "若林区", "ヤマザワ/913", "ヤマザワ"],
+["2996", "みやぎ生協 仙台ハーベストビレッジ店", "若林区", "みやぎ生協/2996", "みやぎ生協"],
+["9666", "ヨークベニマル 名取西店", "名取・閖上", "ヨークベニマル/9666", "ヨークベニマル"],
+["bn", "週末びっくり市 名取店", "名取・閖上", "週末びっくり市/266582", "週末びっくり市"],
+["an", "イオンスタイル 名取", "名取・閖上", "イオンスタイル/12594", "イオンスタイル"],
+["9583", "ヨークベニマル 名取バイパス店", "名取・閖上", "ヨークベニマル/9583", "ヨークベニマル"],
+["2978", "みやぎ生協 名取西店", "名取・閖上", "みやぎ生協/2978", "みやぎ生協"],
+["11389", "ザ・ビッグ 名取店", "名取・閖上", "ザ・ビッグ/11389", "ザ・ビッグ"],
+["262278", "フレスコキクチ 名取増田店", "名取・閖上", "フレスコキクチ/262278", "フレスコキクチ"],
+["263394", "業務スーパー 名取増田店", "名取・閖上", "業務スーパー/263394", "業務スーパー"],
+["261601", "イオンエクスプレス 名取駅前店", "名取・閖上", "イオンエクスプレス/261601", "イオンエクスプレス"],
+["260287", "海鮮市場 魚三 名取店", "名取・閖上", "海鮮市場 魚三/260287", "海鮮市場 魚三"],
+["um", "ウジエスーパー 美田園店", "名取・閖上", "ウジエスーパー/292109", "ウジエスーパー"],
+["9845", "フレスコキクチ 美田園店", "名取・閖上", "フレスコキクチ/9845", "フレスコキクチ"],
+["192752", "ヨークベニマル 名取愛島店", "名取・閖上", "ヨークベニマル/192752", "ヨークベニマル"],
+["ms", "ムサシ 名取店", "名取・閖上", "https://chirashi.line.me/branches/67fdef21415f1b62d8ef2b4e", "ムサシ"],
+["42849", "スーパーセンタートライアル 名取店", "名取・閖上", "スーパーセンタートライアル/42849", "スーパーセンタートライアル"],
+["6474", "西友 五橋店", "青葉区", "西友/6474", "西友"],
+["261595", "イオンエクスプレス 仙台北目町店", "青葉区", "イオンエクスプレス/261595", "イオンエクスプレス"],
+["366266", "サトー商会 仙台朝市店", "青葉区", "サトー商会/366266", "サトー商会"],
+["263339", "業務スーパー 仙台一番町店", "青葉区", "業務スーパー/263339", "業務スーパー"],
+["261599", "イオンエクスプレス 仙台立町店", "青葉区", "イオンエクスプレス/261599", "イオンエクスプレス"],
+["261600", "イオンエクスプレス 仙台花京院店", "青葉区", "イオンエクスプレス/261600", "イオンエクスプレス"],
+["120792", "みやぎ生協 錦町店", "青葉区", "みやぎ生協/120792", "みやぎ生協"],
+["3010", "みやぎ生協 木町店", "青葉区", "みやぎ生協/3010", "みやぎ生協"],
+["6479", "西友 木町店", "青葉区", "西友/6479", "西友"],
+["366264", "サトー商会 木町通店", "青葉区", "サトー商会/366264", "サトー商会"],
+["3012", "みやぎ生協 柏木店", "青葉区", "みやぎ生協/3012", "みやぎ生協"],
+["304559", "イオンスタイル 仙台上杉", "青葉区", "イオンスタイル/304559", "イオンスタイル"],
+["264879", "ヨークベニマル 仙台上杉店", "青葉区", "ヨークベニマル/264879", "ヨークベニマル"],
+["261591", "イオンエクスプレス 仙台上杉店", "青葉区", "イオンエクスプレス/261591", "イオンエクスプレス"],
+["261592", "イオンエクスプレス 仙台上杉3丁目店", "青葉区", "イオンエクスプレス/261592", "イオンエクスプレス"],
+["6475", "西友 上杉店", "青葉区", "西友/6475", "西友"],
+["6478", "西友 小田原店", "青葉区", "西友/6478", "西友"],
+["3008", "みやぎ生協 八幡町店", "青葉区", "みやぎ生協/3008", "みやぎ生協"],
+["6477", "西友 八幡町店", "青葉区", "西友/6477", "西友"],
+["261594", "イオンエクスプレス 仙台八幡店", "青葉区", "イオンエクスプレス/261594", "イオンエクスプレス"],
+["230826", "ヨークベニマル 仙台東照宮店", "青葉区", "ヨークベニマル/230826", "ヨークベニマル"],
+["6480", "西友 北仙台店", "青葉区", "西友/6480", "西友"],
+["3011", "みやぎ生協 台原店", "青葉区", "みやぎ生協/3011", "みやぎ生協"],
+["6476", "西友 台原店", "青葉区", "西友/6476", "西友"],
+["372780", "ザ・ビッグエクスプレス 仙台旭ヶ丘店", "青葉区", "ザ・ビッグエクスプレス/372780", "ザ・ビッグエクスプレス"],
+["226961", "ヨークベニマル 仙台小松島店", "青葉区", "ヨークベニマル/226961", "ヨークベニマル"],
+["9672", "ヨークベニマル 荒巻店", "青葉区", "ヨークベニマル/9672", "ヨークベニマル"],
+["366267", "サトー商会 荒巻店", "青葉区", "サトー商会/366267", "サトー商会"],
+["373564", "ウジエスーパー 国見店", "青葉区", "ウジエスーパー/373564", "ウジエスーパー"],
+["3013", "みやぎ生協 国見ヶ丘店", "青葉区", "みやぎ生協/3013", "みやぎ生協"],
+["3014", "みやぎ生協 桜ヶ丘店", "青葉区", "みやぎ生協/3014", "みやぎ生協"],
+["8696", "ウジエスーパー 中山店", "青葉区", "ウジエスーパー/8696", "ウジエスーパー"],
+["173170", "ヨークベニマル 仙台中山店", "青葉区", "ヨークベニマル/173170", "ヨークベニマル"],
+["172382", "みやぎ生協 BRANCH仙台店", "青葉区", "みやぎ生協/172382", "みやぎ生協"],
+["9657", "ヨークベニマル 南吉成店", "青葉区", "ヨークベニマル/9657", "ヨークベニマル"],
+["263381", "業務スーパー 南吉成店", "青葉区", "業務スーパー/263381", "業務スーパー"],
+["3009", "みやぎ生協 愛子店", "青葉区", "みやぎ生協/3009", "みやぎ生協"],
+["9671", "ヨークベニマル 仙台愛子店", "青葉区", "ヨークベニマル/9671", "ヨークベニマル"],
+["291672", "ロピア 仙台ヨドバシ店", "宮城野区", "ロピア/291672", "ロピア"],
+["3004", "みやぎ生協 榴岡店", "宮城野区", "みやぎ生協/3004", "みやぎ生協"],
+["11382", "ザ・ビッグエクスプレス 仙台駅東店", "宮城野区", "ザ・ビッグエクスプレス/11382", "ザ・ビッグエクスプレス"],
+["6471", "西友 宮城野原店", "宮城野区", "西友/6471", "西友"],
+["22091", "ウジエスーパー 小田原店", "宮城野区", "ウジエスーパー/22091", "ウジエスーパー"],
+["367994", "ザ・ビッグエクスプレス 仙台原町店", "宮城野区", "ザ・ビッグエクスプレス/367994", "ザ・ビッグエクスプレス"],
+["21946", "ピボット 仙台原ノ町店", "宮城野区", "ピボット/21946", "ピボット"],
+["12591", "イオン 仙台幸町店", "宮城野区", "イオン/12591", "イオン"],
+["3007", "みやぎ生協 幸町店", "宮城野区", "みやぎ生協/3007", "みやぎ生協"],
+["261597", "イオンエクスプレス 仙台平成店", "宮城野区", "イオンエクスプレス/261597", "イオンエクスプレス"],
+["261598", "イオンエクスプレス 仙台新田店", "宮城野区", "イオンエクスプレス/261598", "イオンエクスプレス"],
+["9664", "ヨークベニマル フォレオ東仙台店", "宮城野区", "ヨークベニマル/9664", "ヨークベニマル"],
+["170778", "ザ・ビッグエクスプレス 燕沢店", "宮城野区", "ザ・ビッグエクスプレス/170778", "ザ・ビッグエクスプレス"],
+["6472", "西友 燕沢店", "宮城野区", "西友/6472", "西友"],
+["278606", "みやぎ生協 鶴ヶ谷店", "宮城野区", "みやぎ生協/278606", "みやぎ生協"],
+["6473", "西友 鶴ヶ谷店", "宮城野区", "西友/6473", "西友"],
+["9665", "ヨークベニマル 新田東店", "宮城野区", "ヨークベニマル/9665", "ヨークベニマル"],
+["915", "ヤマザワ 田子店", "宮城野区", "ヤマザワ/915", "ヤマザワ"],
+["26588", "ヨークベニマル 仙台田子西店", "宮城野区", "ヨークベニマル/26588", "ヨークベニマル"],
+["9663", "ヨークベニマル 福田町店", "宮城野区", "ヨークベニマル/9663", "ヨークベニマル"],
+["3002", "みやぎ生協 岩切店", "宮城野区", "みやぎ生協/3002", "みやぎ生協"],
+["24958", "ザ・ビッグエクスプレス 陸前高砂駅前店", "宮城野区", "ザ・ビッグエクスプレス/24958", "ザ・ビッグエクスプレス"],
+["6470", "西友 高砂駅前店", "宮城野区", "西友/6470", "西友"],
+["3005", "みやぎ生協 高砂駅前店", "宮城野区", "みやぎ生協/3005", "みやぎ生協"],
+["71458", "JA直売所 たなばたけ 高砂店", "宮城野区", "JA直売所 たなばたけ/71458", "JA直売所 たなばたけ"],
+["914", "ヤマザワ 中野栄店", "宮城野区", "ヤマザワ/914", "ヤマザワ"],
+["366262", "サトー商会 中野栄店", "宮城野区", "サトー商会/366262", "サトー商会"],
+["3018", "みやぎ生協 黒松店", "泉区", "みやぎ生協/3018", "みやぎ生協"],
+["3016", "みやぎ生協 南光台店", "泉区", "みやぎ生協/3016", "みやぎ生協"],
+["366289", "ザ・ビッグ 仙台南光台店", "泉区", "ザ・ビッグ/366289", "ザ・ビッグ"],
+["13394", "ヨークベニマル 南光台店", "泉区", "ヨークベニマル/13394", "ヨークベニマル"],
+["263380", "業務スーパー 南光台店", "泉区", "業務スーパー/263380", "業務スーパー"],
+["3019", "みやぎ生協 虹の丘店", "泉区", "みやぎ生協/3019", "みやぎ生協"],
+["11388", "ザ・ビッグ 仙台八乙女店", "泉区", "ザ・ビッグ/11388", "ザ・ビッグ"],
+["115617", "スーパーアークス 八乙女店", "泉区", "スーパーアークス/115617", "スーパーアークス"],
+["9659", "ヨークベニマル 真美沢店", "泉区", "ヨークベニマル/9659", "ヨークベニマル"],
+["11221", "ヨークベニマル 上谷刈店", "泉区", "ヨークベニマル/11221", "ヨークベニマル"],
+["918", "ヤマザワ 長命ヶ丘店", "泉区", "ヤマザワ/918", "ヤマザワ"],
+["12592", "イオン 仙台中山店", "泉区", "イオン/12592", "イオン"],
+["193326", "ジャパンミート生鮮館 仙台中山店", "泉区", "ジャパンミート生鮮館/193326", "ジャパンミート生鮮館"],
+["9658", "ヨークベニマル 南中山店", "泉区", "ヨークベニマル/9658", "ヨークベニマル"],
+["jm", "ジャパンミート生鮮館 仙台市名坂店", "泉区", "ジャパンミート生鮮館/245355", "ジャパンミート生鮮館"],
+["9683", "ヨークベニマル 市名坂店", "泉区", "ヨークベニマル/9683", "ヨークベニマル"],
+["2976", "みやぎ生協 市名坂店", "泉区", "みやぎ生協/2976", "みやぎ生協"],
+["366265", "サトー商会 市名坂東店", "泉区", "サトー商会/366265", "サトー商会"],
+["80547", "イトーチェーン 泉松森店", "泉区", "イトーチェーン/80547", "イトーチェーン"],
+["9684", "ヨークベニマル 泉野村店", "泉区", "ヨークベニマル/9684", "ヨークベニマル"],
+["9685", "ヨークベニマル 泉将監店", "泉区", "ヨークベニマル/9685", "ヨークベニマル"],
+["925", "ヤマザワ 松陵店", "泉区", "ヤマザワ/925", "ヤマザワ"],
+["3017", "みやぎ生協 高森店", "泉区", "みやぎ生協/3017", "みやぎ生協"],
+["260624", "フードマーケット フジサキ", "泉区", "フードマーケット フジサキ/260624", "フードマーケット フジサキ"],
+["11393", "ザ・ビッグ 泉大沢店", "泉区", "ザ・ビッグ/11393", "ザ・ビッグ"],
+["76595", "イトーチェーン 仙台泉店", "泉区", "イトーチェーン/76595", "イトーチェーン"],
+["9686", "ヨークベニマル 泉古内店", "泉区", "ヨークベニマル/9686", "ヨークベニマル"],
+["11386", "ザ・ビッグ 多賀城鶴ヶ谷店", "多賀城・利府", "ザ・ビッグ/11386", "ザ・ビッグ"],
+["921", "ヤマザワ 多賀城店", "多賀城・利府", "ヤマザワ/921", "ヤマザワ"],
+["9670", "ヨークベニマル 多賀城店", "多賀城・利府", "ヨークベニマル/9670", "ヨークベニマル"],
+["2984", "みやぎ生協 高砂店", "多賀城・利府", "みやぎ生協/2984", "みやぎ生協"],
+["2988", "みやぎ生協 多賀城店", "多賀城・利府", "みやぎ生協/2988", "みやぎ生協"],
+["12593", "イオン 多賀城店", "多賀城・利府", "イオン/12593", "イオン"],
+["71457", "JA直売所 たなばたけ 多賀城店", "多賀城・利府", "JA直売所 たなばたけ/71457", "JA直売所 たなばたけ"],
+["ar", "イオンスタイル 新利府", "多賀城・利府", "イオンスタイル/12597", "イオンスタイル"],
+["56923", "ウジエスーパー 利府店", "多賀城・利府", "ウジエスーパー/56923", "ウジエスーパー"],
+["br", "週末びっくり市 利府店", "多賀城・利府", "週末びっくり市/172446", "週末びっくり市"]
+].map(s=>[s[0],s[1],s[2],/^http/.test(s[3])?s[3]:T+s[3],s[4].startsWith('イオン')?'イオン':s[4].startsWith('ザ・ビッグ')?'ザ・ビッグ':s[4]]);
+
+const ord=Object.fromEntries(S.map((s,i)=>[s[0],i])),sh=s=>S[ord[s]],nm=s=>sh(s)?.[1]||'その他';
+const A={'肉':'beef','魚':'fish','野菜・果物':'broccoli','惣菜':'bento','米・食品':'rice','飲料・乳製品':'milk','日用品':'paper'},AK=Object.keys(A),C=['すべて',...AK];
+// 品名に合う画像。上から順に当てはめ、なければ売り場の画像
+const Q=[[/丼|寿司|刺身|サーモン|まぐろ/,'sushi'],[/重$|弁当/,'bento'],[/納豆/,'beans'],[/とうふ|豆腐/,'pot'],[/こんにゃく|おでん/,'oden'],[/わかめ/,'leaf'],[/餃子/,'gyoza'],[/焼き鳥|串/,'oden'],[/コロッケ|特から|ナゲット|骨なしフライド/,'fry'],[/ピザ|ピッツァ/,'pizza'],[/カレー/,'curry'],[/ハンバーグ/,'pan'],[/サラダ/,'salad'],[/パスタ|スパゲ|オーマイ/,'pasta'],[/うどん|麺|ヌードル|焼きそば|ワンタン|ちゃんぽん|ラーメン/,'noodle'],[/ウインナー|ソーセージ/,'sausage'],[/えび|海老/,'shrimp'],[/鮭|さけ(?!る)|さば|ぶり切|ハラス|かつおたたき|ぶり/,'fish'],[/鶏|若どり|チキン/,'chicken'],[/豚|ミンチ|挽肉/,'pork'],[/牛(?!乳)/,'beef'],[/たまご|卵/,'egg'],[/チーズ/,'cheese'],[/牛乳|ヨーグルト|ナチュレ|生クリーム|便り|生乳/,'milk'],[/油|ヘルシーオフ/,'oil'],[/糖|塩$/,'salt'],[/餅|ごはん|ひとめぼれ|新米|つや姫|いなり/,'rice'],[/ブレッド|食パン|ロール/,'bread'],[/バーガー/,'burger'],[/ケーキミックス/,'pancake'],[/パイシート|バター/,'butter'],[/コアラ|クッキー|チョコ/,'cookie'],[/だし|かつお節|煮干|つゆ|スープ/,'pot'],[/梅干|生姜/,'ginger'],[/たけ|えのき|きのこ|しめじ/,'mushroom'],[/玉ねぎ/,'onion'],[/トマト/,'tomato'],[/オレンジ・|ジュース|野菜 箱|野菜ジュ/,'juice'],[/みかん/,'orange'],[/りんご/,'apple'],[/じゃがいも|ばれいしょ/,'potato'],[/にんじん/,'carrot'],[/ピーマン/,'pepper'],[/きゅうり/,'cucumber'],[/なす/,'eggplant'],[/コーン|とうもろこし/,'corn'],[/にんにく/,'garlic'],[/アボカド/,'avocado'],[/いちご|フルーツ/,'berry'],[/大根|ねぎ|レタス|キャベツ|小松菜|白菜|ほうれん/,'leaf'],[/天然水|ミネラルウォーター/,'water'],[/茶|綾鷹/,'tea'],[/缶/,'can'],[/コーラ|ソーダ|カルピス|オロナミン|Y1000|甘酒|グルト/,'soda'],[/肉まん/,'gyoza']];
+const ic=x=>Q.find(q=>q[0].test(x.n))?.[1]||A[x.c]||'basket';
+const pic=(i,c)=>`<span class="art c${Math.max(0,AK.indexOf(c))}"><img src="img/${i}.webp" alt="" loading="lazy" width="256" height="256"></span>`,art=x=>pic(ic(x),x.c);
+const I=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+const PLUS=I('<path d="M12 4v16M4 12h16"/>'),OK=I('<path d="m4 13 5 5L20 6"/>');
+const TABS=[['home','お買い得','<path d="M3 11.500 12 4l9 7.500V21h-6v-6H9v6H3Z"/>'],['search','さがす','<circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500 21 21"/>'],['memo','メモ','<path d="M5 3h14v18H5ZM9 8h6M9 12h6M9 16h3"/>'],['shops','お店','<path d="M4 10v11h16V10M2.500 9 5 3h14l2.500 6c0 3-4 3-4.700 0-.8 3-4 3-4.800 0-.8 3-4 3-4.800 0-.8 3-4.700 3-4.700 0ZM10 21v-6h4v6"/>']];
+let feed=null,remote=[],local=[],memo=[],cat='すべて',db=null,mine='',view='home',ready=false;
+const iso=d=>[d.getFullYear(),d.getMonth()+1,d.getDate()].map(v=>String(v).padStart(2,'0')).join('-'),d0=new Date(),today=iso(d0);d0.setDate(d0.getDate()+1);const tom=iso(d0);
+const md=s=>{const[y,m,a]=String(s).split('-').map(Number);return `${m}/${a}（${'日月火水木金土'[new Date(y,m-1,a).getDay()]}）`};
+const num=p=>Number(p).toLocaleString('ja-JP'),yen=x=>`<span class="yen">${x.p?num(x.p)+'<small>円</small>':esc(x.off||'')}</span>`;
+const live=x=>x.to?x.to>=today:feed?.date===today; // 期限のない品は調べた日だけ出す
+const okO=x=>!/ブラジル|中国産|タイ産|タイ国/.test([x.o,x.n,x.spec,x.note].join(' ')); // 買わない産地は出さない
+const jp=x=>/^(国産|国内産)$/.test(x.o||''),soon=x=>x.from&&x.from>today;
+const fix=x=>({...x,s:[].concat(x.s)}),deals=()=>(feed?.deals||[]).filter(x=>live(x)&&okO(x)).map(fix);
+const key=x=>x.s[0]+'|'+x.n+(x.from?'|'+x.from:''),has=x=>memo.find(m=>m.k===key(x));
+const lim=x=>soon(x)?`${x.from===tom?'明日':md(x.from)}${x.to===x.from?'だけ':'から'}`:x.to?(x.to===today?'今日限り':md(x.to)+'まで'):'';
+const tags=x=>{const l=lim(x);return `<span class="tags">${l?`<span class="${x.to===today||soon(x)?'lt':''}">${l}</span>`:''}${jp(x)?'<span class="jp">国産</span>':x.o?`<span>${esc(x.o)}</span>`:''}</span>`};
+const fl=s=>(feed?.flyers?.[s]||[]).filter(f=>f.to>=today),fu=(s,id)=>encodeURI(sh(s)[3])+'/leaflets/'+encodeURIComponent(id);
+const ok=s=>{const v=$('shop').value,k=v.slice(2);return !v||(v[0]==='a'?sh(s)?.[2]===k:v[0]==='c'?sh(s)?.[4]===k:s===k)};
+const near=x=>[...x.s].sort((p,q)=>(view==='search'?ok(q)-ok(p):0)||ord[p]-ord[q]),where=x=>esc(nm(near(x)[0]))+(x.s.length>1?` ほか${x.s.length-1}店`:'');
+const mix=a=>{const g={};a.forEach(x=>(g[sh(x.s[0])?.[4]]??=[]).push(x));const q=Object.values(g),o=[];for(let i=0;q.some(l=>l[i]);i++)q.forEach(l=>l[i]&&o.push(l[i]));return o}; // 同じチェーンを続けない
+const reg=new Map(),put=x=>{const k=key(x);if(!reg.has(k))reg.set(k,x);return esc(k)};
+const addB=(x,w)=>{const m=!!has(x);return `<button type="button" class="${w?'wide':'add'}" data-a="${put(x)}" aria-pressed="${m}" aria-label="${esc(x.n)}を${m?'メモから外す':'メモに入れる'}">${w?(m?'メモ済み':'メモに入れる'):(m?OK:PLUS)}</button>`};
+const name=x=>`<button type="button" class="open" data-o="${put(x)}">${esc(x.n)}</button>`;
+const card=x=>`<li>${art(x)}${addB(x)}${yen(x)}${name(x)}<span class="meta">${[esc(x.spec),where(x)].filter(Boolean).join('<br>')}</span>${tags(x)}</li>`;
+function rows(){
+ const q=$('q').value.trim().toLowerCase(),p=$('sort').value==='price';
+ const a=deals().filter(x=>(cat==='すべて'||x.c===cat)&&x.s.some(ok)&&(!$('jp').checked||jp(x))&&(!q||(x.n+' '+(x.spec||'')).toLowerCase().includes(q))).sort((x,y)=>p?(x.p||1e9)-(y.p||1e9):!!soon(x)-!!soon(y)||ord[x.s[0]]-ord[y.s[0]]);
+ return p?a:mix(a);
+}
+function list(){const a=rows();$('clr').hidden=!$('q').value;$('count').textContent=feed&&a.length?`${a.length}品・税込`:'';$('none').hidden=!feed||!!a.length;$('list').innerHTML=a.map(card).join('')}
+function home(){
+ if(!feed)return;const all=deals(),p=(feed.picks||[]).filter(x=>live(x)&&okO(x)&&!soon(x)).map(fix).map(x=>({...x,c:x.c||(feed.deals||[]).find(y=>y.n===x.n)?.c})),h=p[0];
+ $('day').textContent=feed.date===today?md(feed.date):`${md(feed.date)}に調べた情報です`;
+ $('hero').innerHTML=h?`${art(h)}<div>${tags(h)}${name(h)}<span class="meta">${[esc(h.spec),where(h)].filter(Boolean).join('<br>')}</span>${yen(h)}${addB(h,1)}</div><p>${esc(h.why)}</p>`:'<p>今日のおすすめは次の更新で入ります。</p>';
+ $('picks').innerHTML=p.slice(1).map(card).join('');
+ $('aisles').innerHTML=AK.map(c=>`<button type="button" data-c="${c}">${pic(A[c],c)}<span>${c}</span><span>${all.filter(x=>x.c===c).length}品</span></button>`).join('');
+ const n=mix(all.filter(soon));$('next').hidden=!n.length;$('nexts').innerHTML=n.slice(0,6).map(card).join('');
+}
+function sheet(x){
+ const s=x.s[0],u=sh(s)?(x.l?fu(s,x.l):encodeURI(sh(s)[3])):'';
+ $('sheet').innerHTML=`<button type="button" class="add" id="x" aria-label="閉じる">${PLUS}</button>${art(x)}<div class="bd">${tags(x)}<h2>${esc(x.n)}</h2><span class="meta" style="font-size:15px">${[esc(x.spec),esc(x.note)].filter(Boolean).join('・')}</span>${yen(x)}${(x.c==='肉'||x.c==='魚')&&!x.o?'<p>産地の表記がありません。店頭で確認してください。</p>':''}${x.why?`<p>${esc(x.why)}</p>`:''}<div class="act">${addB(x,1)}${u?`<a class="wide line2" href="${u}" target="_blank" rel="noopener">${x.l?'チラシを見る':'店のページを見る'}</a>`:''}</div>${x.s.length>1&&u?`<p>開くのは${esc(nm(s))}のものです。</p>`:''}<h3>買えるお店</h3><p>${[...x.s].sort((p,q)=>ord[p]-ord[q]).map(v=>esc(nm(v))).join('、')}</p></div>`;
+ $('sheet').dataset.k=key(x);if(!$('sheet').open)$('sheet').showModal();$('sheet').scrollTop=0;
+}
+function drawMemo(){
+ const left=memo.filter(m=>!m.done),g={};if($('n')){$('n').hidden=!left.length;$('n').textContent=left.length}
+ $('loc').hidden=!ready||!!mine&&!local.length;
+ $('sum').innerHTML=memo.length?`<p>${left.length?`あと${left.length}品`:'全部買えました'}</p><p>残りの目安　<span class="yen">${num(left.reduce((a,m)=>a+(Number(m.p)||0),0))}<small>円</small></span></p>`:'<p>買うものがお店ごとにまとまります</p>';
+ memo.forEach(m=>(g[m.s||'']??=[]).push(m));
+ $('memos').innerHTML=Object.keys(g).sort((a,b)=>(ord[a]??999)-(ord[b]??999)).map(k=>`<h2>${esc(k?nm(k):'お店を決めていないもの')}${sh(k)?`<a href="${fl(k)[0]?fu(k,fl(k)[0].id):encodeURI(sh(k)[3])}" target="_blank" rel="noopener">チラシを見る</a>`:''}</h2><ul>${g[k].sort((a,b)=>!!a.done-!!b.done).map(m=>`<li class="${m.done?'done':''}"><label><input type="checkbox" id="c-${esc(m.id)}" data-k="${esc(m.id)}" ${m.done?'checked':''}><span>${esc(m.n)}${m.to&&m.to<today?'<span class="meta">特売は終わりました</span>':m.to===today?'<span class="meta">今日限り</span>':''}</span>${m.p?yen(m):'<span></span>'}</label><button type="button" data-x="${esc(m.id)}" aria-label="${esc(m.n)}を消す">${PLUS}</button></li>`).join('')}</ul>`).join('')||'<div class="empty"><img src="img/basket.webp" alt="" width="256" height="256"><p>気になる品の＋を押すと、ここに入ります。</p><a class="wide" href="#search">お買い得を探す</a></div>';
+}
+const open=new Set([S[0][2]]);
+function shops(){
+ document.querySelectorAll('#slist details').forEach(e=>e.open?open.add(e.dataset.d):open.delete(e.dataset.d));
+ const n={};deals().forEach(x=>x.s.forEach(s=>n[s]=(n[s]||0)+1));
+ $('slist').innerHTML=[...new Set(S.map(s=>s[2]))].map(a=>{const l=S.filter(s=>s[2]===a);return `<details ${open.has(a)?'open':''} data-d="${a}"><summary><h2>${a}</h2><span class="meta">${l.length}店</span></summary><ul>${l.map(s=>{const f=fl(s[0]);return `<li><div><b>${s[1]}</b>${n[s[0]]?`<button type="button" class="in" data-s="${s[0]}">お買い得 ${n[s[0]]}品を見る</button>`:'<span class="meta">今日は価格を取れていません</span>'}</div>${f.length?`<div class="fly">${f.map(v=>`<a href="${fu(s[0],v.id)}" target="_blank" rel="noopener" aria-label="${s[1]} ${esc(v.t)}のチラシを開く">${esc(v.t)}</a>`).join('')}</div>`:`<a href="${encodeURI(s[3])}" target="_blank" rel="noopener" aria-label="${s[1]}のページを開く">店のページ</a>`}</li>`}).join('')}</ul></details>`}).join('');
+}
+const cats=()=>{$('cats').innerHTML=C.map(c=>`<button type="button" aria-pressed="${c===cat}">${c}</button>`).join('')};
+const marks=()=>document.querySelectorAll('[data-a]').forEach(b=>{const x=reg.get(b.dataset.a);if(!x)return;const m=!!has(x);b.setAttribute('aria-pressed',m);b.setAttribute('aria-label',`${x.n}を${m?'メモから外す':'メモに入れる'}`);b.innerHTML=b.className==='add'?(m?OK:PLUS):m?'メモ済み':'メモに入れる'});
+const memoUp=()=>{memo=[...remote,...local].sort((a,b)=>a.at-b.at);drawMemo();marks()};
+let tt,undo;const toast=(m,u)=>{clearTimeout(tt);undo=u;$('toast').firstChild.textContent=m;$('toast').lastChild.hidden=!u;$('toast').hidden=false;tt=setTimeout(()=>$('toast').hidden=true,5000)};
+$('toast').lastChild.onclick=()=>{$('toast').hidden=true;undo?.()};
+// メモは人ごとに保存。書き込めない人の分は、その端末の中に置く
+const LK='chirashi-memo';try{local=JSON.parse(localStorage.getItem(LK))||[]}catch(e){}
+const keep=()=>{try{localStorage.setItem(LK,JSON.stringify(local))}catch(e){}memoUp()};
+const ref=i=>db.doc(mine+'/'+i);
+async function setM(id,o){if(mine&&!local.some(m=>m.id===id)){try{await ref(id).set(o);return}catch(e){}}local=local.filter(m=>m.id!==id).concat({...o,id});remote=remote.filter(m=>m.id!==id);keep()}
+async function delM(id){if(local.some(m=>m.id===id)){local=local.filter(m=>m.id!==id);return keep()}try{await ref(id).delete()}catch(e){toast('消せませんでした。通信状況を確認してください。');throw e}}
+const addMemo=async o=>{const id='m'+Date.now()+Math.random().toString(36).slice(2,6);await setM(id,{...o,done:false,at:Date.now()});return id};
+const drop=async m=>{const{id,...o}=m;try{await delM(id);toast('メモから外しました',()=>setM(id,o))}catch(e){}};
+const busy=new Set();
+function go(v){if(!TABS.some(t=>t[0]===v))v='home';const ch=v!==view;view=v;TABS.forEach(([i])=>{$('v-'+i).hidden=i!==v;const a=$('t-'+i);i===v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});if(ch)scrollTo(0,0)}
+const find=(c,s)=>{cat=c;$('jp').checked=false;$('q').value='';if(s){$('one').hidden=false;$('one').innerHTML=`<option value="s:${s}">${esc(nm(s))}</option>`}$('shop').value=s?'s:'+s:'';go('search');cats();list();location.hash='search';$('cats').querySelector('[aria-pressed=true]').scrollIntoView({inline:'center',block:'nearest'})};
+document.addEventListener('click',async e=>{
+ if(e.target===$('sheet'))return $('sheet').close();
+ const im=e.target.closest('.cards .art,#hero .art');if(im){const o=im.parentNode.querySelector('.open');return o&&sheet(reg.get(o.dataset.o))}
+ const b=e.target.closest('button');if(!b)return;const t=b.dataset;
+ if(b.id==='x')$('sheet').close();
+ else if(t.o)sheet(reg.get(t.o));
+ else if(t.a){const x=reg.get(t.a);if(!x||busy.has(t.a))return;if(!ready)return toast('準備中です。少し待ってからもう一度どうぞ。');busy.add(t.a);const m=has(x);if(m)await drop(m);else{const id=await addMemo({k:t.a,n:x.n,p:x.p||null,s:near(x)[0],to:x.to||null});toast('メモに入れました',()=>delM(id).catch(()=>{}))}busy.delete(t.a)}
+ else if(t.x){const m=memo.find(m=>m.id===t.x);if(m)drop(m)}
+ else if(t.c)find(t.c,'');else if(t.s)find('すべて',t.s);
+ else if(b.parentNode.id==='cats'){cat=b.textContent;const l=$('cats').scrollLeft;cats();$('cats').scrollLeft=l;list()}});
+$('memos').onchange=e=>{const m=memo.find(m=>m.id===e.target.dataset.k);if(m){const{id,...o}=m;setM(id,{...o,done:e.target.checked})}};
+$('own').onsubmit=async e=>{e.preventDefault();const n=$('ownt').value.trim();if(!n)return;if(!ready)return toast('準備中です。少し待ってからもう一度どうぞ。');await addMemo({k:'',n,p:null,s:''});$('ownt').value=''};
+const opt=(l,k,a)=>`<optgroup label="${l}">${a.map(v=>`<option value="${k}:${v}">${v}</option>`).join('')}</optgroup>`,uniq=i=>[...new Set(S.map(s=>s[i]))];
+$('shop').innerHTML='<option value="">すべての店</option>'+opt('方面で選ぶ','a',uniq(2))+opt('チェーンで選ぶ','c',uniq(4).filter(c=>S.filter(s=>s[4]===c).length>1||/ビッグハウス|アークス|ロピア|むらぬし/.test(c)))+'<optgroup label="選んだ店" id="one" hidden></optgroup>';
+$('q').oninput=$('shop').onchange=$('sort').onchange=$('jp').onchange=list;
+$('clr').innerHTML=PLUS;$('clr').onclick=()=>{$('q').value='';list();$('q').focus()};$('reset').onclick=()=>find('すべて','');
+$('tabs').innerHTML=TABS.map(([i,l,p])=>`<a href="#${i}" id="t-${i}">${I(p)}${l}${i==='memo'?'<span id="n" hidden></span>':''}</a>`).join('');
+const hash=()=>go(location.hash.slice(1)||'home');addEventListener('hashchange',hash);
+$('tabs').onclick=e=>{const a=e.target.closest('a');if(a){if(a.id==='t-'+view)scrollTo({top:0,behavior:'smooth'});go(a.id.slice(2))}};
+const all=()=>{reg.clear();home();list();shops();memoUp()};
+cats();shops();memoUp();hash();
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({q:$('q').value,o:$('ownt').value,cat,shop:$('shop').value,sort:$('sort').value,jp:$('jp').checked}));
+hot?.ready?.(s=>{if(!s)return;$('q').value=s.q||'';$('ownt').value=s.o||'';$('shop').value=s.shop||'';if($('shop').selectedIndex<0)$('shop').value='';$('sort').value=s.sort||'near';$('jp').checked=!!s.jp;cat=C.includes(s.cat)?s.cat:'すべて';cats();list()});
+addEventListener('claude:export',e=>e.detail.setRows('#list',rows().map(x=>({商品:x.n,規格:x.spec||'',産地:x.o||'',税込:x.p||x.off||'',開始:x.from||'',期限:x.to||'',店:x.s.map(nm).join('／')}))));
+const t=setTimeout(()=>{if(!feed)$('day').textContent='読み込めませんでした。電波のよい所で開き直してください。'},10000);
+// 特売は、ログインなしでも読めるファイルと、データベースの新しい方を使う
+const take=f=>{if(f&&(!feed||f.date>=feed.date)){clearTimeout(t);feed=f;all()}};
+fetch('feed.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(take).catch(()=>{});
+// ログインしていない人のメモは、待たずにその端末で使えるようにする
+setTimeout(()=>{if(!ready){ready=true;memoUp()}},4000);
+(async()=>{
+ db=await window.claude?.use?.('db');
+ if(!db){ready=true;memoUp();return}
+ db.doc('feed/latest').onSnapshot(s=>{if(s.exists)take(s.data())},()=>{});
+ const id=await(await window.claude.use('user'))?.id?.();ready=true;
+ if(id){mine='data/users/'+id;db.collection(mine).onSnapshot(s=>{remote=s.docs.map(x=>({...x.data(),id:x.id}));memoUp()},()=>{mine='';memoUp()})}else memoUp();
+})();
+}
+</script></body></html>

@@ -86,7 +86,7 @@ button,input,select{font:inherit;color:inherit}button{cursor:pointer;touch-actio
 #slist a,.fly a{min-height:44px;display:flex;align-items:center;padding:0 16px;background:var(--tint);border-radius:10px;color:var(--link);font-weight:700;text-decoration:none;font-size:14px;flex:none}
 .fly{grid-column:1/-1;display:flex;gap:8px;overflow-x:auto;margin:0 -18px;padding:0 18px 4px;scrollbar-width:none}
 </style>
-<main id="v-shops" hidden><div class="top band"><h1>お店とチラシ</h1><p class="sub" style="color:var(--ink)">富沢駅からおよそ15km以内と利府のスーパー、194店です。</p></div><div class="band" style="padding-top:0"><div id="slist"></div>
+<main id="v-shops" hidden><div class="top band"><h1>お店とチラシ</h1><p class="sub" style="color:var(--ink)">富沢駅からおよそ15km以内＋利府・コストコ富谷の、198店です。</p></div><div class="band" style="padding-top:0"><div id="slist"></div>
 <p class="sub" style="margin-top:22px">特売の情報は、各店の公式ページ、「くふう トクバイ」、「LINEチラシ」で調べたものです。ネットにチラシを出していない店は、地図を開きます。価格は税込です。同じチェーンでも店によって扱いや値段が違うことがあり、店頭の表示が優先です。ブラジル産・中国産・タイ産とわかった品は載せていません。画像はイメージです（Microsoft Fluent Emoji、MITライセンス）。</p></div></main>
 
 <style>
@@ -145,6 +145,8 @@ const S=[
 ["266147", "主婦の店 さいち（秋保）", "富沢・長町・太白区", "主婦の店/266147", "主婦の店"],
 ["gk", "元気くん市場 仙台南店", "富沢・長町・太白区", "https://www.google.com/maps/search/?api=1&query=元気くん市場 仙台南店", "直売所・市場"],
 ["mg", "まるげんベジフル青果", "富沢・長町・太白区", "https://www.google.com/maps/search/?api=1&query=まるげんベジフル青果 仙台市", "直売所・市場"],
+["ter", "テルマート 鈎取", "富沢・長町・太白区", "https://www.google.com/maps/search/?api=1&query=テルマート 仙台市太白区鈎取", "テルマート"],
+["sk", "サトー商会 鹿野店", "富沢・長町・太白区", "https://www.google.com/maps/search/?api=1&query=サトー商会 鹿野店", "サトー商会"],
 ["dk113", "ドン・キホーテ 仙台南店", "富沢・長町・太白区", "https://www.donki.com/store/shop_detail.php?shop_id=113", "ドン・キホーテ"],
 ["373565", "ウジエスーパー ワコー河原町店", "若林区", "ウジエスーパー/373565", "ウジエスーパー"],
 ["261596", "イオンエクスプレス 仙台古城店", "若林区", "イオンエクスプレス/261596", "イオンエクスプレス"],
@@ -305,13 +307,15 @@ const S=[
 ["ar", "イオンスタイル 新利府", "多賀城・利府", "イオンスタイル/12597", "イオンスタイル"],
 ["56923", "ウジエスーパー 利府店", "多賀城・利府", "ウジエスーパー/56923", "ウジエスーパー"],
 ["br", "週末びっくり市 利府店", "多賀城・利府", "週末びっくり市/172446", "週末びっくり市"],
-["mir", "ミラックマツヤ", "多賀城・利府", "https://www.google.com/maps/search/?api=1&query=ミラックマツヤ 多賀城市", "ミラックマツヤ"]
+["mir", "ミラックマツヤ", "多賀城・利府", "https://www.google.com/maps/search/?api=1&query=ミラックマツヤ 多賀城市", "ミラックマツヤ"],
+["cos", "コストコ 富谷倉庫店", "富谷", "https://www.costco.co.jp/store-finder/Tomiya", "コストコ"],
+["dpt", "デイリーポート新鮮館 富谷店", "富谷", "https://dailyport.jp/shop/tomiya/", "デイリーポート新鮮館"]
 ].map(s=>[s[0],s[1],s[2],/^http/.test(s[3])?s[3]:T+s[3],s[4].startsWith('イオン')?'イオン':s[4].startsWith('ザ・ビッグ')?'ザ・ビッグ':s[4]]);
 
 const ord=Object.fromEntries(S.map((s,i)=>[s[0],i])),sh=s=>S[ord[s]],nm=s=>sh(s)?.[1]||'その他';
 const A={'肉':'beef','魚':'fish','野菜・果物':'broccoli','惣菜':'bento','米・食品':'rice','飲料・乳製品':'milk','日用品':'paper'},AK=Object.keys(A),C=['すべて',...AK];
 // 品名に合う画像。上から順に当てはめ、なければ売り場の画像
-const Q=[[/売り切り市/,'basket'],[/丼|寿司|刺身|サーモン|まぐろ/,'sushi'],[/重$|弁当/,'bento'],[/納豆/,'beans'],[/とうふ|豆腐/,'pot'],[/こんにゃく|おでん/,'oden'],[/わかめ/,'leaf'],[/餃子/,'gyoza'],[/焼き鳥|串/,'oden'],[/コロッケ|特から|ナゲット|骨なしフライド/,'fry'],[/ピザ|ピッツァ/,'pizza'],[/カレー/,'curry'],[/ハンバーグ/,'pan'],[/サラダ/,'salad'],[/パスタ|スパゲ|オーマイ/,'pasta'],[/うどん|麺|ヌードル|焼きそば|ワンタン|ちゃんぽん|ラーメン/,'noodle'],[/ウインナー|ソーセージ/,'sausage'],[/えび|海老/,'shrimp'],[/鮭|さけ(?!る)|さば|ぶり切|ハラス|かつおたたき|ぶり/,'fish'],[/鶏|若どり|チキン/,'chicken'],[/豚|ミンチ|挽肉/,'pork'],[/牛(?!乳)/,'beef'],[/たまご|卵/,'egg'],[/チーズ/,'cheese'],[/牛乳|ヨーグルト|ナチュレ|生クリーム|便り|生乳/,'milk'],[/油|ヘルシーオフ/,'oil'],[/糖|塩$/,'salt'],[/餅|ごはん|ひとめぼれ|新米|つや姫|いなり/,'rice'],[/ブレッド|食パン|ロール/,'bread'],[/バーガー/,'burger'],[/ケーキミックス/,'pancake'],[/パイシート|バター/,'butter'],[/コアラ|クッキー|チョコ/,'cookie'],[/だし|かつお節|煮干|つゆ|スープ/,'pot'],[/梅干|生姜/,'ginger'],[/たけ|えのき|きのこ|しめじ/,'mushroom'],[/玉ねぎ/,'onion'],[/トマト/,'tomato'],[/オレンジ・|ジュース|野菜 箱|野菜ジュ/,'juice'],[/みかん/,'orange'],[/りんご/,'apple'],[/じゃがいも|ばれいしょ/,'potato'],[/にんじん/,'carrot'],[/ピーマン/,'pepper'],[/きゅうり/,'cucumber'],[/なす/,'eggplant'],[/コーン|とうもろこし/,'corn'],[/にんにく/,'garlic'],[/アボカド/,'avocado'],[/いちご|フルーツ/,'berry'],[/大根|ねぎ|レタス|キャベツ|小松菜|白菜|ほうれん/,'leaf'],[/天然水|ミネラルウォーター/,'water'],[/茶|綾鷹/,'tea'],[/缶/,'can'],[/コーラ|ソーダ|カルピス|オロナミン|Y1000|甘酒|グルト/,'soda'],[/肉まん/,'gyoza']];
+const Q=[[/売り切り市/,'basket'],[/丼|寿司|刺身|サーモン|まぐろ/,'sushi'],[/重$|弁当/,'bento'],[/納豆/,'beans'],[/とうふ|豆腐/,'pot'],[/こんにゃく|おでん/,'oden'],[/わかめ/,'leaf'],[/餃子/,'gyoza'],[/焼き鳥|串/,'oden'],[/コロッケ|特から|ナゲット|骨なしフライド/,'fry'],[/ピザ|ピッツァ/,'pizza'],[/カレー/,'curry'],[/ハンバーグ/,'pan'],[/サラダ/,'salad'],[/パスタ|スパゲ|オーマイ/,'pasta'],[/うどん|麺|ヌードル|焼きそば|ワンタン|ちゃんぽん|ラーメン/,'noodle'],[/ウインナー|ソーセージ/,'sausage'],[/えび|海老/,'shrimp'],[/鮭|さけ(?!る)|さば|ぶり切|ハラス|かつおたたき|ぶり/,'fish'],[/鶏|若どり|チキン/,'chicken'],[/豚|ミンチ|挽肉/,'pork'],[/牛(?!乳)/,'beef'],[/たまご|卵/,'egg'],[/チーズ/,'cheese'],[/牛乳|ヨーグルト|ナチュレ|生クリーム|便り|生乳/,'milk'],[/油|ヘルシーオフ/,'oil'],[/ラップ|洗剤|柔軟剤/,'paper'],[/糖|塩$/,'salt'],[/餅|ごはん|ひとめぼれ|新米|つや姫|いなり/,'rice'],[/ブレッド|食パン|ロール/,'bread'],[/バーガー/,'burger'],[/ケーキミックス/,'pancake'],[/パイシート|バター/,'butter'],[/コアラ|クッキー|チョコ/,'cookie'],[/だし|かつお節|煮干|つゆ|スープ/,'pot'],[/梅干|生姜/,'ginger'],[/水煮たけのこ/,'can'],[/たけ|えのき|きのこ|しめじ/,'mushroom'],[/玉ねぎ/,'onion'],[/トマト/,'tomato'],[/オレンジ・|ジュース|野菜 箱|野菜ジュ/,'juice'],[/みかん/,'orange'],[/りんご/,'apple'],[/じゃがいも|ばれいしょ/,'potato'],[/にんじん/,'carrot'],[/ピーマン/,'pepper'],[/きゅうり/,'cucumber'],[/なす/,'eggplant'],[/コーン|とうもろこし/,'corn'],[/にんにく/,'garlic'],[/アボカド/,'avocado'],[/いちご|フルーツ/,'berry'],[/大根|ねぎ|レタス|キャベツ|小松菜|白菜|ほうれん/,'leaf'],[/天然水|ミネラルウォーター/,'water'],[/茶|綾鷹/,'tea'],[/缶/,'can'],[/コーラ|ソーダ|カルピス|オロナミン|Y1000|甘酒|グルト/,'soda'],[/肉まん/,'gyoza']];
 const ic=x=>Q.find(q=>q[0].test(x.n))?.[1]||A[x.c]||'basket';
 const pic=(i,c)=>`<span class="art c${Math.max(0,AK.indexOf(c))}"><img src="img/${i}.webp" alt="" loading="lazy" width="256" height="256"></span>`,art=x=>pic(ic(x),x.c);
 const I=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
@@ -397,7 +401,7 @@ document.addEventListener('click',async e=>{
 $('memos').onchange=e=>{const m=memo.find(m=>m.id===e.target.dataset.k);if(m){const{id,...o}=m;setM(id,{...o,done:e.target.checked})}};
 $('own').onsubmit=async e=>{e.preventDefault();const n=$('ownt').value.trim();if(!n)return;if(!ready)return toast('準備中です。少し待ってからもう一度どうぞ。');await addMemo({k:'',n,p:null,s:''});$('ownt').value=''};
 const opt=(l,k,a)=>`<optgroup label="${l}">${a.map(v=>`<option value="${k}:${v}">${v}</option>`).join('')}</optgroup>`,uniq=i=>[...new Set(S.map(s=>s[i]))];
-$('shop').innerHTML='<option value="">すべての店</option>'+opt('方面で選ぶ','a',uniq(2))+opt('チェーンで選ぶ','c',uniq(4).filter(c=>S.filter(s=>s[4]===c).length>1||/ビッグハウス|アークス|ロピア|むらぬし|コスパ/.test(c)))+'<optgroup label="選んだ店" id="one" hidden></optgroup>';
+$('shop').innerHTML='<option value="">すべての店</option>'+opt('方面で選ぶ','a',uniq(2))+opt('チェーンで選ぶ','c',uniq(4).filter(c=>S.filter(s=>s[4]===c).length>1||/ビッグハウス|アークス|ロピア|むらぬし|コスパ|コストコ/.test(c)))+'<optgroup label="選んだ店" id="one" hidden></optgroup>';
 $('q').oninput=$('shop').onchange=$('sort').onchange=$('jp').onchange=list;
 $('clr').innerHTML=PLUS;$('clr').onclick=()=>{$('q').value='';list();$('q').focus()};$('reset').onclick=()=>find('すべて','');
 $('tabs').innerHTML=TABS.map(([i,l,p])=>`<a href="#${i}" id="t-${i}">${I(p)}${l}${i==='memo'?'<span id="n" hidden></span>':''}</a>`).join('');
